@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckCircle2,
   Database,
   Download,
+  Eye,
+  EyeOff,
+  ExternalLink,
   Globe2,
   HardDrive,
   Info,
@@ -13,11 +16,23 @@ import {
   LogOut,
   RefreshCw,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react';
 import type { AiStatus } from '@shared/academic';
-import { getAiStatus } from '../lib/ai/client';
+import { AiClientError, getAiStatus } from '../lib/ai/client';
+import {
+  DIRECT_PROVIDER_DEFAULTS,
+  clearDirectAiConfig,
+  defaultDirectAiConfig,
+  loadDirectAiConfig,
+  normalizeDirectAiConfig,
+  saveDirectAiConfig,
+  testDirectAiConnection,
+  type DirectAiConfig,
+  type DirectProvider,
+} from '../lib/ai/direct';
 import { useAuth } from '../contexts/AuthContext';
 import { useProjects } from '../contexts/ProjectsContext';
 import { useLibrary } from '../features/library/LibraryContext';
@@ -29,6 +44,7 @@ import { desktopAppVersion, isDesktopRuntime, isOnline } from '../lib/desktop/ru
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
+import { Field, Input, Select } from '../components/ui/Field';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { LoadingDots } from '../components/ui/Spinner';
@@ -50,6 +66,11 @@ export function SettingsPage() {
   const [signingOut, setSigningOut] = useState(false);
   const [appVersion, setAppVersion] = useState<string | null>(null);
   const [updateState, setUpdateState] = useState<'idle' | 'checking' | 'available' | 'up-to-date' | 'installed' | 'error'>('idle');
+  const [directConfig, setDirectConfig] = useState<DirectAiConfig>(() => loadDirectAiConfig() ?? defaultDirectAiConfig());
+  const [hasDirectConfig, setHasDirectConfig] = useState(() => loadDirectAiConfig() !== null);
+  const [showDirectKey, setShowDirectKey] = useState(false);
+  const [savingAi, setSavingAi] = useState(false);
+  const [testingAi, setTestingAi] = useState(false);
   const desktop = isDesktopRuntime();
 
   const loadStatus = useCallback(async () => {
@@ -148,6 +169,90 @@ export function SettingsPage() {
     }
   };
 
+  const changeDirectProvider = (provider: DirectProvider) => {
+    setDirectConfig(defaultDirectAiConfig(provider));
+    setShowDirectKey(false);
+  };
+
+  const directConfigError = (): string | null => {
+    if (normalizeDirectAiConfig(directConfig)) return null;
+    if (directConfig.provider === 'custom' && !/^https?:\/\//i.test(directConfig.baseUrl.trim())) {
+      return t('settings.freeAiUrlInvalid');
+    }
+    return t('settings.freeAiKeyMissing');
+  };
+
+  const saveAiProvider = async (event: FormEvent) => {
+    event.preventDefault();
+    const validationError = directConfigError();
+    if (validationError) {
+      toast({ variant: 'error', title: validationError });
+      return;
+    }
+    const normalized = normalizeDirectAiConfig(directConfig);
+    if (!normalized) return;
+    setSavingAi(true);
+    try {
+      saveDirectAiConfig(normalized);
+      setDirectConfig(normalized);
+      setHasDirectConfig(true);
+      await loadStatus();
+      toast({ variant: 'success', title: t('settings.freeAiSaved') });
+    } catch {
+      toast({ variant: 'error', title: t('common.error') });
+    } finally {
+      setSavingAi(false);
+    }
+  };
+
+  const removeAiProvider = async () => {
+    clearDirectAiConfig();
+    setDirectConfig(defaultDirectAiConfig());
+    setHasDirectConfig(false);
+    setShowDirectKey(false);
+    await loadStatus();
+    toast({ variant: 'success', title: t('settings.freeAiRemoved') });
+  };
+
+  const directErrorText = (error: unknown): string => {
+    const code = error instanceof AiClientError ? error.code : 'network_error';
+    switch (code) {
+      case 'unauthorized':
+        return t('settings.freeAiErrorUnauthorized');
+      case 'rate_limited':
+        return t('settings.freeAiErrorRate');
+      case 'timeout':
+        return t('settings.freeAiErrorTimeout');
+      case 'not_found':
+        return t('settings.freeAiErrorModel');
+      case 'invalid_request':
+        return t('settings.freeAiErrorInvalid');
+      case 'network_error':
+        return t('settings.freeAiErrorNetwork');
+      default:
+        return t('settings.freeAiErrorProvider');
+    }
+  };
+
+  const testAiProvider = async () => {
+    const validationError = directConfigError();
+    if (validationError) {
+      toast({ variant: 'error', title: validationError });
+      return;
+    }
+    const normalized = normalizeDirectAiConfig(directConfig);
+    if (!normalized) return;
+    setTestingAi(true);
+    try {
+      await testDirectAiConnection(normalized);
+      toast({ variant: 'success', title: t('settings.freeAiTestOk') });
+    } catch (error) {
+      toast({ variant: 'error', title: t('settings.freeAiTestFail'), description: directErrorText(error) });
+    } finally {
+      setTestingAi(false);
+    }
+  };
+
   const checkUpdates = async () => {
     if (!desktop) return;
     if (!isOnline()) {
@@ -201,7 +306,7 @@ export function SettingsPage() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-5 lg:col-span-2">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
               <KeyRound className="h-5 w-5 text-brand-600" aria-hidden="true" />
@@ -250,13 +355,126 @@ export function SettingsPage() {
             </div>
           ) : null}
 
-          <div className="mt-4 rounded-xl border border-line bg-slate-50/60 p-3.5">
-            <p className="text-xs font-bold text-ink">{t('settings.aiSetupTitle')}</p>
-            <p className="mt-1 text-[11px] leading-5 text-muted">{t('settings.aiSetupBody')}</p>
-            <div className="mt-2 space-y-1.5 font-mono text-[10px] leading-5 text-brand-800" dir="ltr">
-              <p>1. {t('settings.aiSetupStep1')}</p>
-              <p>2. {t('settings.aiSetupStep2')}</p>
-              <p>3. {t('settings.aiSetupStep3')}</p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <form onSubmit={(event) => void saveAiProvider(event)} className="rounded-2xl border border-brand-100 bg-brand-50/40 p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <Sparkles className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                <p className="text-xs font-bold text-ink">{t('settings.freeAiTitle')}</p>
+                <Badge variant={hasDirectConfig ? 'green' : 'slate'}>
+                  {hasDirectConfig ? t('settings.freeAiActive') : t('settings.freeAiInactive')}
+                </Badge>
+              </div>
+              <p className="mt-1 text-[11px] leading-5 text-muted">{t('settings.freeAiDesc')}</p>
+
+              <div className="mt-3 space-y-3">
+                <Field label={t('settings.freeAiProvider')} htmlFor="direct-ai-provider">
+                  <Select
+                    id="direct-ai-provider"
+                    value={directConfig.provider}
+                    onChange={(event) => changeDirectProvider(event.target.value as DirectProvider)}
+                  >
+                    <option value="gemini">{t('settings.freeAiProviderGemini')}</option>
+                    <option value="groq">{t('settings.freeAiProviderGroq')}</option>
+                    <option value="openrouter">{t('settings.freeAiProviderOpenRouter')}</option>
+                    <option value="custom">{t('settings.freeAiProviderCustom')}</option>
+                  </Select>
+                </Field>
+
+                <Field label={t('settings.freeAiApiKey')} htmlFor="direct-ai-key" hint={t('settings.freeAiApiKeyHint')}>
+                  <div className="flex gap-2">
+                    <Input
+                      id="direct-ai-key"
+                      type={showDirectKey ? 'text' : 'password'}
+                      value={directConfig.apiKey}
+                      onChange={(event) => setDirectConfig((current) => ({ ...current, apiKey: event.target.value }))}
+                      autoComplete="off"
+                      spellCheck={false}
+                      dir="ltr"
+                      placeholder="AIza... / gsk_... / sk-or-..."
+                      className="flex-1"
+                    />
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="icon"
+                      onClick={() => setShowDirectKey((value) => !value)}
+                      aria-label={showDirectKey ? t('settings.freeAiHideKey') : t('settings.freeAiShowKey')}
+                      title={showDirectKey ? t('settings.freeAiHideKey') : t('settings.freeAiShowKey')}
+                    >
+                      {showDirectKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
+                  </div>
+                </Field>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label={t('settings.freeAiModel')} htmlFor="direct-ai-model" hint={t('settings.freeAiModelHint')}>
+                    <Input
+                      id="direct-ai-model"
+                      value={directConfig.model}
+                      onChange={(event) => setDirectConfig((current) => ({ ...current, model: event.target.value }))}
+                      dir="ltr"
+                      spellCheck={false}
+                    />
+                  </Field>
+                  {directConfig.provider === 'custom' ? (
+                    <Field label={t('settings.freeAiBaseUrl')} htmlFor="direct-ai-base-url" hint={t('settings.freeAiBaseUrlHint')}>
+                      <Input
+                        id="direct-ai-base-url"
+                        value={directConfig.baseUrl}
+                        onChange={(event) => setDirectConfig((current) => ({ ...current, baseUrl: event.target.value }))}
+                        dir="ltr"
+                        spellCheck={false}
+                      />
+                    </Field>
+                  ) : (
+                    <div className="rounded-xl border border-line bg-white px-3 py-2.5">
+                      <p className="text-[11px] font-semibold text-ink">{t('settings.freeAiGetKeyTitle')}</p>
+                      <a
+                        href={DIRECT_PROVIDER_DEFAULTS[directConfig.provider].keyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 hover:underline"
+                      >
+                        {t('settings.freeAiGetKey')}
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Button type="submit" size="sm" loading={savingAi}>
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  {t('settings.freeAiSave')}
+                </Button>
+                <Button type="button" variant="secondary" size="sm" loading={testingAi} onClick={() => void testAiProvider()}>
+                  {t('settings.freeAiTest')}
+                </Button>
+                {hasDirectConfig ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="text-rose-600 hover:bg-rose-50"
+                    onClick={() => void removeAiProvider()}
+                  >
+                    {t('settings.freeAiRemove')}
+                  </Button>
+                ) : null}
+              </div>
+              <p className="mt-2 text-[10px] leading-5 text-muted">{t('settings.freeAiLocalOnly')}</p>
+            </form>
+
+            <div className="rounded-2xl border border-line bg-slate-50/60 p-4">
+              <p className="text-xs font-bold text-ink">{t('settings.aiSetupTitle')}</p>
+              <p className="mt-1 text-[11px] leading-5 text-muted">{t('settings.aiSetupBody')}</p>
+              <div className="mt-2 space-y-1.5 font-mono text-[10px] leading-5 text-brand-800" dir="ltr">
+                <p>1. {t('settings.aiSetupStep1')}</p>
+                <p>2. {t('settings.aiSetupStep2')}</p>
+                <p>3. {t('settings.aiSetupStep3')}</p>
+              </div>
+              <p className="mt-3 text-[10px] leading-5 text-muted">{t('settings.freeAiServerNote')}</p>
             </div>
           </div>
         </Card>
@@ -375,7 +593,9 @@ export function SettingsPage() {
               <p className="mt-0.5 text-[11px] text-brand-100/80">{t('app.tagline')}</p>
             </div>
           </div>
-          <Badge className="bg-white/15 text-white ring-white/20">{t('settings.version')}</Badge>
+          <Badge className="bg-white/15 text-white ring-white/20">
+            {t('settings.version')} {appVersion ?? ''}
+          </Badge>
         </div>
         <div className="space-y-3 p-5 text-xs leading-6 text-muted">
           <p>{t('settings.aboutBody')}</p>

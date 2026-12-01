@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -100,6 +101,10 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
   const acceptedCount = ASSISTANT_STEP_IDS.filter((id) => project.assistant.steps[id]?.status === 'accepted').length;
   const progress = Math.round((acceptedCount / ASSISTANT_STEP_IDS.length) * 100);
   const roots = projectRootChapters(project);
+  const useLocalDemo =
+    aiStatus === null ||
+    aiStatus === 'loading' ||
+    (aiStatus.demo && aiStatus.provider === 'local-demo');
 
   const mutateStep = (updater: (state: AssistantStepState) => AssistantStepState) => {
     updateProject((current) => ({
@@ -180,7 +185,7 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
     setBusy(true);
     setError(null);
     try {
-      if (aiStatus === null || aiStatus === 'loading') {
+      if (useLocalDemo) {
         runLocalDemo('guide');
       } else {
         const reply = await requestAiGuidance(buildRequest('guide'));
@@ -202,7 +207,7 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
     setChatBusy(true);
     setFollowInput('');
     try {
-      if (aiStatus === null || aiStatus === 'loading') {
+      if (useLocalDemo) {
         runLocalDemo('chat', message);
       } else {
         const reply = await requestAiGuidance(buildRequest('chat', message));
@@ -384,6 +389,13 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
               <div>
                 <p className="text-xs font-bold text-amber-950">{t('assistant.demoBannerTitle')}</p>
                 <p className="mt-1 text-[11px] leading-5 text-amber-900/80">{t('assistant.demoBannerBody')}</p>
+                <Link
+                  to="/settings"
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-amber-950 underline decoration-amber-400 underline-offset-2 hover:text-brand-800"
+                >
+                  {t('assistant.configureFreeAi')}
+                  <ArrowRight className="h-3 w-3 rtl:rotate-180" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           ) : aiStatus ? (

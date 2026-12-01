@@ -29,7 +29,7 @@ export interface DirectProviderDefaults {
 
 export const DIRECT_PROVIDER_DEFAULTS: Record<DirectProvider, DirectProviderDefaults> = {
   gemini: {
-    model: 'gemini-2.5-flash',
+    model: 'gemini-flash-lite-latest',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
     keyUrl: 'https://aistudio.google.com/apikey',
   },
@@ -202,7 +202,7 @@ async function postJson(
 async function callGemini(config: DirectAiConfig, input: ChatInput, signal: AbortSignal): Promise<string> {
   const baseUrl = config.baseUrl.replace(/\/+$/, '');
   const model = config.model.replace(/^models\//, '');
-  const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
+  const url = `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`;
   const contents: GeminiPayload['contents'] = [];
   for (const message of input.messages) {
     if (!message.content.trim()) continue;
@@ -224,7 +224,11 @@ async function callGemini(config: DirectAiConfig, input: ChatInput, signal: Abor
   const data = await postJson(
     url,
     payload,
-    { 'Content-Type': 'application/json', Accept: 'application/json' },
+    {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'x-goog-api-key': config.apiKey,
+    },
     signal,
   );
   const candidates = (data as {
@@ -323,7 +327,7 @@ export async function testDirectAiConnection(
     const input: ChatInput = {
       system: 'You are a connectivity test. Follow the user instruction exactly.',
       messages: [{ role: 'user', content: 'Reply with exactly: OK' }],
-      maxTokens: 16,
+      maxTokens: 256,
     };
     const content =
       config.provider === 'gemini'

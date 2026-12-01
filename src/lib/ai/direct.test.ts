@@ -74,7 +74,7 @@ describe('direct AI configuration', () => {
       normalizeDirectAiConfig({
         provider: 'gemini',
         apiKey: '',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-flash-lite-latest',
         baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
       }),
     ).toBeNull();
@@ -143,7 +143,10 @@ describe('direct AI requests', () => {
 
     expect(reply).toMatchObject({ content: 'إرشاد تجريبي', demo: false, provider: 'gemini' });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toContain('/models/gemini-2.5-flash:generateContent?key=test-key');
+    expect(url).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',
+    );
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('test-key');
     const body = JSON.parse(String(init.body)) as {
       systemInstruction: { parts: Array<{ text: string }> };
       contents: Array<{ role: string }>;

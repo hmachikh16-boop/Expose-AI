@@ -44,6 +44,7 @@ export interface GenerateDraftOptions {
   project: Project;
   chapterCount?: number;
   sourceCount?: number;
+  sourceType?: 'article' | 'book';
   onProgress?: (progress: DraftProgress) => void;
   signal?: AbortSignal;
 }
@@ -404,7 +405,8 @@ function writingSystem(project: Project): string {
 5. لا تستخدم جداول أو صوراً.
 6. استخدم عناوين فرعية ### عند الحاجة، وفقرات واضحة.
 7. لا تبدأ النص بعنوان القسم.
-8. التزم بالطول المطلوب، واكتب فقرات مترابطة لا نقاطاً مختصرة.`;
+8. التزم بالطول المطلوب، واكتب فقرات مترابطة لا نقاطاً مختصرة.
+9. أدرج 1-2 اقتباساً مباشراً («...») من المصادر في كل قسم، متبوعاً بعلامة [[S1|صفحات]]، لتوثيق النص.`;
   }
   return `You are an experienced academic writer. Write the initial draft of a university research paper in ${languageName(project.language)} with a precise, formal academic style.
 
@@ -416,26 +418,27 @@ Mandatory rules:
 5. Do not use tables or images.
 6. Use ### subheadings when useful and write clear paragraphs.
 7. Do not start with the section title.
-8. Respect the requested length and write connected paragraphs, not bullet points.`;
+8. Respect the requested length and write connected paragraphs, not bullet points.
+9. Include 1-2 short direct quotes ("...") from the sources in each section, followed by [[S1|pages]], to document the text.`;
 }
 
 function writingInstructions(kind: DraftSection['kind'], project: Project): string {
   if (project.language === 'ar') {
     if (kind === 'intro') {
-      return 'اكتب مقدمة أكاديمية تشمل: تمهيداً للموضوع، طرح الإشكالية، الأسئلة الفرعية، الفرضيات، المنهج المتبع، وهيكل البحث. استشهد بـ 3 إلى 5 مصادر. الطول: 550 إلى 750 كلمة.';
+      return 'اكتب مقدمة أكاديمية تشمل: تمهيداً للموضوع، طرح الإشكالية، الأسئلة الفرعية، الفرضيات، المنهج المتبع، وهيكل البحث. استشهد بـ 3 إلى 5 مصادر. أدرج 1-2 اقتباساً مباشراً («...») من المصادر. الطول: 550 إلى 750 كلمة.';
     }
     if (kind === 'conclusion') {
-      return 'اكتب خاتمة تلخص النتائج، تجيب عن الإشكالية، تقيّم الفرضيات، وتقدم توصيات وآفاقاً. لا تضف معلومات جديدة. استشهد بـ 2 إلى 3 مصادر عند الحاجة. الطول: 400 إلى 600 كلمة.';
+      return 'اكتب خاتمة تلخص النتائج، تجيب عن الإشكالية، تقيّم الفرضيات، وتقدم توصيات وآفاقاً. لا تضف معلومات جديدة. استشهد بـ 2 إلى 3 مصادر عند الحاجة. أدرج اقتباساً مباشراً (1 جملة) من مصدر. الطول: 400 إلى 600 كلمة.';
     }
-    return 'اكتب فصلاً مترابطاً بعناوين فرعية، وحلّل المعلومات بدل الاكتفاء بوصفها. اربط الفصل بما قبله وبالإشكالية. استشهد بـ 4 إلى 6 مصادر. الطول: 750 إلى 1000 كلمة.';
+    return 'اكتب فصلاً مترابطاً بعناوين فرعية، وحلّل المعلومات بدل الاكتفاء بوصفها. اربط الفصل بما قبله وبالإشكالية. استشهد بـ 4 إلى 6 مصادر. أدرج 1-2 اقتباساً مباشراً («...») من المصادر، متبوعاً بـ [[S1|صفحات]]. الطول: 750 إلى 1000 كلمة.';
   }
   if (kind === 'intro') {
-    return 'Write an academic introduction with context, problem statement, research questions, hypotheses, method and paper structure. Cite 3 to 5 sources. Length: 550 to 750 words.';
+    return 'Write an academic introduction with context, problem statement, research questions, hypotheses, method and paper structure. Cite 3 to 5 sources. Include 1-2 short direct quotes ("...") from sources. Length: 550 to 750 words.';
   }
   if (kind === 'conclusion') {
-    return 'Write a conclusion summarizing findings, answering the problem, assessing hypotheses and giving recommendations and perspectives. Do not add new information. Cite 2 to 3 sources when needed. Length: 400 to 600 words.';
+    return 'Write a conclusion summarizing findings, answering the problem, assessing hypotheses and giving recommendations and perspectives. Do not add new information. Cite 2 to 3 sources when needed. Include one short direct quote. Length: 400 to 600 words.';
   }
-  return 'Write a coherent chapter with subheadings. Analyse rather than merely describe. Link it to the problem statement. Cite 4 to 6 sources. Length: 750 to 1000 words.';
+  return 'Write a coherent chapter with subheadings. Analyse rather than merely describe. Link it to the problem statement. Cite 4 to 6 sources. Include 1-2 short direct quotes ("...") from sources, followed by [[S1|pages]]. Length: 750 to 1000 words.';
 }
 
 function writingUserPrompt(
@@ -581,6 +584,8 @@ export async function generateFullDraft(options: GenerateDraftOptions): Promise<
   const { project, signal, onProgress } = options;
   const chapterCount = clamp(options.chapterCount ?? project.chaptersCount, 1, 8);
   const sourceCount = clamp(options.sourceCount ?? 12, MIN_SOURCE_COUNT, MAX_SOURCE_COUNT);
+  const sourceType = options.sourceType ?? 'book';
+  const typeFilter = sourceType === 'book' ? 'book|book-chapter' : 'article';
 
   const progress = (next: DraftProgress) => onProgress?.(next);
   progress({ phase: 'planning', current: 0, total: 1 });
@@ -593,7 +598,7 @@ export async function generateFullDraft(options: GenerateDraftOptions): Promise<
   const plan = await buildPlan(project, chapterCount, existingBodyTitles, config, signal);
 
   progress({ phase: 'searching', current: 0, total: plan.queries.length });
-  const candidates = await searchOpenAlex(plan.queries, signal, 10);
+  const candidates = await searchOpenAlex(plan.queries, signal, 10, typeFilter);
   if (candidates.length < 4) throw new DraftError('invalid_sources');
 
   progress({ phase: 'selecting', current: 0, total: 1 });

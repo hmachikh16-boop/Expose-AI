@@ -41,6 +41,7 @@ interface DraftPanelState {
   sourceOpen: string | null;
   replaceOpen: boolean;
   sourceCount: number;
+  sourceType: 'article' | 'book';
 }
 
 function describeError(error: unknown, t: TranslateFn): string {
@@ -149,6 +150,7 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
     sourceOpen: null,
     replaceOpen: false,
     sourceCount: 12,
+    sourceType: 'book',
   });
   const abortRef = useRef<AbortController | null>(null);
 
@@ -165,6 +167,7 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
         project,
         chapterCount: bodyCount,
         sourceCount: state.sourceCount,
+        sourceType: state.sourceType,
         onProgress: (progress) => setState((current) => ({ ...current, progress })),
         signal: controller.signal,
       });
@@ -294,9 +297,22 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
             </select>
             <p className="mt-0.5 text-[10px] leading-4 text-muted">{t('draft.sourcesHint')}</p>
           </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="rounded-xl border border-line bg-slate-50/70 px-3.5 py-3">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-muted">{t('draft.sourceTypeLabel')}</p>
+            <select
+              value={state.sourceType}
+              onChange={(event) =>
+                setState((current) => ({ ...current, sourceType: event.target.value as 'article' | 'book' }))
+              }
+              disabled={state.busy}
+              className="mt-1 h-9 w-full rounded-lg border border-line bg-white px-2.5 text-sm font-bold text-ink outline-none focus:border-brand-400"
+              aria-label={t('draft.sourceTypeLabel')}
+            >
+              <option value="book">{t('draft.sourceTypeBooks')}</option>
+              <option value="article">{t('draft.sourceTypeArticles')}</option>
+            </select>
+            <p className="mt-0.5 text-[10px] leading-4 text-muted">{t('draft.sourceTypeHint')}</p>
+          </div>
           <Button onClick={() => void runGeneration()} loading={state.busy} disabled={state.busy}>
             {state.busy ? (
               <>

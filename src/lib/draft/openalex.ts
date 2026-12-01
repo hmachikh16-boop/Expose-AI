@@ -133,6 +133,7 @@ export async function searchOpenAlex(
   queries: string[],
   signal?: AbortSignal,
   perQuery = 10,
+  typeFilter = 'any',
 ): Promise<SourceCandidate[]> {
   const uniqueQueries = [...new Set(queries.map((query) => query.trim()).filter(Boolean))].slice(0, 5);
   if (uniqueQueries.length === 0) throw new DraftError('source_search_failed');
@@ -140,13 +141,16 @@ export async function searchOpenAlex(
   const byDoi = new Map<string, SourceCandidate>();
   let failures = 0;
 
+  const filterParts = ['has_doi:true'];
+  if (typeFilter && typeFilter !== 'any') filterParts.push(`type:${typeFilter}`);
+
   for (const query of uniqueQueries) {
     try {
       const params = new URLSearchParams({
         search: query,
         'per-page': String(Math.min(20, Math.max(4, perQuery))),
         select: SELECT_FIELDS,
-        filter: 'has_doi:true',
+        filter: filterParts.join(','),
         mailto: OPENALEX_MAILTO,
       });
       const response = await fetch(`${OPENALEX_ENDPOINT}?${params.toString()}`, {

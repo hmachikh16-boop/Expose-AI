@@ -1,6 +1,6 @@
 [package]
 name = "expose-ai"
-version = "1.0.6"
+version = "1.0.7"
 description = "Exposé AI — academic desktop application for Algerian students"
 authors = ["Exposé AI"]
 edition = "2021"

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-30",
+  "notice": {
+    "ar": "هذا الملف يحتوي على أسماء مؤسسات للاختيار فقط، وقواعد عامة غير مؤكدة محلياً. لا يتضمن أي قاعدة منسوبة رسمياً إلى جامعة جزائرية. تعدّل البيانات هنا أو أضف ملفات جامعات جديدة دون تغيير كود التطبيق.",
+    "fr": "Ce fichier contient uniquement des noms d'établissements à des fins de sélection et des règles générales non confirmées localement. Aucune règle n'est attribuée officiellement à une université algérienne. Modifiez ce fichier ou ajoutez des fichiers d'établissement sans changer le code de l'application.",
+    "en": "This file contains institution names for selection only and general rules that are not locally confirmed. No rule is officially attributed to any Algerian university. Edit this file or add institution files without changing application code."
+  },
+  "universities": [
+    {
+      "id": "usthb",
+      "names": { "ar": "جامعة العلوم والتكنولوجيا هواري بومدين — الجزائر", "fr": "Université des Sciences et Technologies Houari Boumediène", "en": "Houari Boumediene University of Science and Technology" },
+      "faculties": [
+        {
+          "id": "sciences",
+          "names": { "ar": "كلية العلوم", "fr": "Faculté des Sciences", "en": "Faculty of Science" },
+          "departments": [
+            {
+              "id": "informatique",
+              "names": { "ar": "قسم الإعلام الآلي", "fr": "Département d'Informatique", "en": "Department of Computer Science" },
+              "majors": [
+                { "id": "informatique", "names": { "ar": "الإعلام الآلي", "fr": "Informatique", "en": "Computer Science" } },
+                { "id": "genie-logiciel", "names": { "ar": "هندسة البرمجيات", "fr": "Génie logiciel", "en": "Software Engineering" } }
+              ]
+            },
+            {
+              "id": "maths",
+              "names": { "ar": "قسم الرياضيات", "fr": "Département de Mathématiques", "en": "Department of Mathematics" },
+              "majors": [
+                { "id": "maths", "names": { "ar": "الرياضيات", "fr": "Mathématiques", "en": "Mathematics" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alger1",
+      "names": { "ar": "جامعة الجزائر 1 — بن يوسف بن خدة", "fr": "Université d'Alger 1 — Benyoucef Benkhedda", "en": "Algiers 1 University — Benyoucef Benkhedda" },
+      "faculties": [
+        {
+          "id": "lettres",
+          "names": { "ar": "كلية الآداب واللغات", "fr": "Faculté des Lettres et des Langues", "en": "Faculty of Letters and Languages" },
+          "departments": [
+            {
+              "id": "arabe",
+              "names": { "ar": "قسم اللغة العربية وآدابها", "fr": "Département de Langue et Littérature arabes", "en": "Department of Arabic Language and Literature" },
+              "majors": [
+                { "id": "litterature-arabe", "names": { "ar": "الأدب العربي", "fr": "Littérature arabe", "en": "Arabic Literature" } },
+                { "id": "traduction", "names": { "ar": "الترجمة", "fr": "Traduction", "en": "Translation" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alger3",
+      "names": { "ar": "جامعة الجزائر 3 — إبراهيم سلطان شيبوط", "fr": "Université d'Alger 3 — Brahim Soltane Chaibout", "en": "Algiers 3 University — Brahim Soltane Chaibout" },
+      "faculties": [
+        {
+          "id": "sciences-sociales",
+          "names": { "ar": "كلية العلوم الاجتماعية", "fr": "Faculté des Sciences Sociales", "en": "Faculty of Social Sciences" },
+          "departments": [
+            {
+              "id": "media",
+              "names": { "ar": "قسم الإعلام والاتصال", "fr": "Département de l'Information et de la Communication", "en": "Department of Information and Communication" },
+              "majors": [
+                { "id": "communication", "names": { "ar": "الإعلام والاتصال", "fr": "Information et communication", "en": "Information and Communication" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "constantine1",
+      "names": { "ar": "جامعة قسنطينة 1 — الإخوة منتوري", "fr": "Université de Constantine 1 — Frères Mentouri", "en": "Constantine 1 University — Frères Mentouri" },
+      "faculties": [
+        {
+          "id": "droit",
+          "names": { "ar": "كلية الحقوق", "fr": "Faculté de Droit", "en": "Faculty of Law" },
+          "departments": [
+            {
+              "id": "droit-prive",
+              "names": { "ar": "قسم القانون الخاص", "fr": "Département de Droit privé", "en": "Department of Private Law" },
+              "majors": [
+                { "id": "droit", "names": { "ar": "القانون", "fr": "Droit", "en": "Law" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oran1",
+      "names": { "ar": "جامعة وهران 1 — أحمد بن بلة", "fr": "Université d'Oran 1 — Ahmed Ben Bella", "en": "Oran 1 University — Ahmed Ben Bella" },
+      "faculties": [
+        {
+          "id": "economie",
+          "names": { "ar": "كلية الاقتصاد والتجارة", "fr": "Faculté des Sciences Économiques et Commerciales", "en": "Faculty of Economics and Business" },
+          "departments": [
+            {
+              "id": "economie",
+              "names": { "ar": "قسم الاقتصاد", "fr": "Département d'Économie", "en": "Department of Economics" },
+              "majors": [
+                { "id": "economie", "names": { "ar": "الاقتصاد", "fr": "Économie", "en": "Economics" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tlemcen",
+      "names": { "ar": "جامعة تلمسان — أبو بكر بلقايد", "fr": "Université de Tlemcen — Abou Bekr Belkaid", "en": "Tlemcen University — Abou Bekr Belkaid" },
+      "faculties": [
+        {
+          "id": "lettres",
+          "names": { "ar": "كلية الآداب واللغات والفنون", "fr": "Faculté des Lettres, Langues et Arts", "en": "Faculty of Letters, Languages and Arts" },
+          "departments": [
+            {
+              "id": "francais",
+              "names": { "ar": "قسم اللغة الفرنسية", "fr": "Département de Langue et Littérature françaises", "en": "Department of French Language and Literature" },
+              "majors": [
+                { "id": "lettres-francaises", "names": { "ar": "الأدب الفرنسي", "fr": "Lettres françaises", "en": "French Literature" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "generalRules": [
+    {
+      "id": "general-cover",
+      "category": "cover",
+      "value": {
+        "ar": "صفحة الغلاف: عنوان العمل، اسم الطالب، الجامعة، الكلية، القسم، التخصص، المستوى والسنة.",
+        "fr": "Page de garde : titre du travail, nom de l'étudiant, université, faculté, département, spécialité, niveau et année.",
+        "en": "Cover page: work title, student name, university, faculty, department, major, level and year."
+      },
+      "note": {
+        "ar": "ترتيب هذه العناصر وطريقة كتابتها غير مؤكد محلياً؛ راجع دليل مؤسستك.",
+        "fr": "L'ordre et la présentation de ces éléments ne sont pas confirmés localement ; consultez le guide de votre établissement.",
+        "en": "The order and presentation of these elements are not locally confirmed; check your institution guide."
+      },
+      "structured": null
+    },
+    {
+      "id": "general-chapters",
+      "category": "chapters",
+      "value": {
+        "ar": "الفصول مرقّمة، وعناوينها واضحة، ويرتبط كل فصل بإشكالية البحث.",
+        "fr": "Les chapitres sont numérotés, leurs titres sont clairs et chaque chapitre sert la problématique.",
+        "en": "Chapters are numbered, with clear titles, and each chapter serves the research problem."
+      },
+      "note": {
+        "ar": "عدد الفصول وتسميتها الدقيقة غير مؤكد محلياً.",
+        "fr": "Le nombre et la dénomination exacts des chapitres ne sont pas confirmés localement.",
+        "en": "The exact number and naming of chapters are not locally confirmed."
+      },
+      "structured": null
+    },
+    {
+      "id": "general-margins",
+      "category": "margins",
+      "value": {
+        "ar": "هوامش A4 تقليدية حوالي 2.5 سم من كل جهة.",
+        "fr": "Marges A4 courantes d'environ 2,5 cm de chaque côté.",
+        "en": "Common A4 margins of about 2.5 cm on each side."
+      },
+      "note": {
+        "ar": "هذه قاعدة عامة غير مؤكدة محلياً؛ قد تختلف حسب الجامعة أو الكلية.",
+        "fr": "Règle générale non confirmée localement ; elle peut varier selon l'université ou la faculté.",
+        "en": "General rule, not locally confirmed; it may vary by university or faculty."
+      },
+      "structured": { "marginsCm": 2.5 }
+    },
+    {
+      "id": "general-typography",
+      "category": "typography",
+      "value": {
+        "ar": "خط واضح بحجم 12 نقطة تقريباً، ومسافة 1.5 بين السطور كخيار عام.",
+        "fr": "Police lisible d'environ 12 points et interligne 1,5 comme choix général.",
+        "en": "A readable 12 pt font and 1.5 line spacing as a general choice."
+      },
+      "note": {
+        "ar": "الخط ونوع المسافة غير مؤكدين محلياً؛ اطلب دليل مؤسستك قبل التسليم.",
+        "fr": "La police et l'interligne ne sont pas confirmés localement ; demandez le guide de votre établissement.",
+        "en": "Font and spacing are not locally confirmed; request your institution guide before submission."
+      },
+      "structured": { "fontSizePt": 12, "lineSpacing": 1.5 }
+    },
+    {
+      "id": "general-references",
+      "category": "references",
+      "value": {
+        "ar": "توثق المصادر بأسلوب موحد، مع ذكر المؤلف والعنوان والسنة ومصدر التحقق.",
+        "fr": "Les sources sont documentées de façon cohérente : auteur, titre, année et source vérifiable.",
+        "en": "Sources are documented consistently: author, title, year and verifiable source."
+      },
+      "note": {
+        "ar": "لا يوجد أسلوب توثيق مفترض رسمياً في هذه المنصة؛ لا تنسب APA أو MLA أو غيرها إلى جامعة جزائرية دون دليل.",
+        "fr": "Aucun style de citation n'est présupposé officiellement ici ; n'attribuez APA, MLA ou un autre style à une université algérienne sans guide.",
+        "en": "No citation style is presumed official here; do not attribute APA, MLA or another style to an Algerian university without a guide."
+      },
+      "structured": null
+    },
+    {
+      "id": "general-index",
+      "category": "index",
+      "value": {
+        "ar": "الفهرس اختياري ما لم يشترطه دليل المؤسسة.",
+        "fr": "La table des matières est facultative sauf si le guide de l'établissement l'impose.",
+        "en": "A table of contents is optional unless the institution guide requires it."
+      },
+      "note": {
+        "ar": "لا تُضف فهرساً باسم مؤسسة ما لم يرد ذلك صراحةً في دليلها.",
+        "fr": "N'ajoutez pas de table des matières au nom d'un établissement sans mention explicite dans son guide.",
+        "en": "Do not add an index in an institution's name unless explicitly stated in its guide."
+      },
+      "structured": { "includeIndex": false }
+    }
+  ]
+}

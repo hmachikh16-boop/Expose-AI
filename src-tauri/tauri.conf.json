@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Exposé AI",
+  "version": "1.0.1",
+  "identifier": "dz.exposeai.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Exposé AI",
+        "width": 1320,
+        "height": 840,
+        "minWidth": 940,
+        "minHeight": 620,
+        "resizable": true,
+        "center": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "startMenuFolder": "Exposé AI"
+      }
+    }
+  },
+  "plugins": {
+    "sql": {
+      "connections": []
+    },
+    "updater": {
+      "endpoints": ["https://github.com/hmachikh16-boop/Expose-AI/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUzNzZCMTVFMTVCMTE0M0YKUldRL0ZMRVZYckYyNDM4aFZwUFo4TFV1d0VCd3I2RzYvVVZ3b3lLNW05TXFwc1dSNkFhTytUSTQK"
+    }
+  }
+}

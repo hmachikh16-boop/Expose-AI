@@ -1,0 +1,605 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/70 ring-offset-2 ring-offset-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8d2e6;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #bdb4d3;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+
+  .page-title {
+    @apply font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .page-subtitle {
+    @apply mt-2 max-w-2xl text-sm leading-6 text-muted sm:text-base;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(to bottom, black, transparent 82%);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-l from-brand-500 via-brand-600 to-brand-800 bg-clip-text text-transparent;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rich text editor                                                           */
+/* -------------------------------------------------------------------------- */
+.rich-editor .tiptap {
+  min-height: 460px;
+  outline: none;
+  padding: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: #2a2440;
+}
+
+.rich-editor .tiptap > * + * {
+  margin-top: 0.85em;
+}
+
+.rich-editor .tiptap h1,
+.rich-editor .tiptap h2,
+.rich-editor .tiptap h3 {
+  font-weight: 700;
+  line-height: 1.45;
+  color: #211c33;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+}
+
+.rich-editor .tiptap h1 {
+  font-size: 1.6rem;
+}
+.rich-editor .tiptap h2 {
+  font-size: 1.3rem;
+}
+.rich-editor .tiptap h3 {
+  font-size: 1.12rem;
+}
+
+.rich-editor .tiptap p {
+  min-height: 1.2em;
+}
+
+.rich-editor .tiptap strong {
+  font-weight: 700;
+  color: #211c33;
+}
+
+.rich-editor .tiptap a {
+  color: #6d28d9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rich-editor .tiptap ul,
+.rich-editor .tiptap ol {
+  padding-inline-start: 1.75rem;
+}
+.rich-editor .tiptap ul {
+  list-style: disc;
+}
+.rich-editor .tiptap ol {
+  list-style: decimal;
+}
+.rich-editor .tiptap li {
+  margin: 0.25rem 0;
+}
+.rich-editor .tiptap li p {
+  margin: 0;
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-align: initial;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+}
+
+.textLayer span,
+.textLayer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.textLayer ::selection {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+.footnote-ref {
+  display: inline;
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  color: #6d28d9;
+  font-weight: 700;
+  cursor: pointer;
+  padding-inline-start: 1px;
+}
+
+.footnote-ref:hover {
+  text-decoration: underline;
+}
+
+.rich-editor .tiptap blockquote {
+  border-inline-start: 3px solid #a78bfa;
+  background: #faf8ff;
+  padding: 0.85rem 1rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: #4f4763;
+}
+[dir='rtl'] .rich-editor .tiptap blockquote {
+  border-radius: 0.75rem 0 0 0.75rem;
+}
+
+.rich-editor .tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+  border: 1px solid #ece8f4;
+}
+
+.rich-editor .tiptap table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 0.6rem;
+}
+
+.rich-editor .tiptap th,
+.rich-editor .tiptap td {
+  border: 1px solid #e4dfee;
+  padding: 0.55rem 0.65rem;
+  vertical-align: top;
+  position: relative;
+  min-width: 2rem;
+}
+
+.rich-editor .tiptap th {
+  background: #f7f4ff;
+  font-weight: 600;
+  text-align: start;
+}
+
+.rich-editor .tiptap .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 92, 246, 0.14);
+  pointer-events: none;
+}
+
+.rich-editor .tiptap .column-resize-handle {
+  position: absolute;
+  inset-inline-end: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #8b5cf6;
+  pointer-events: none;
+}
+
+.rich-editor .tiptap p.is-editor-empty:first-child::before {
+  color: #a6a0b8;
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+}
+
+.rich-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid #e8e4f0;
+  margin: 1.5rem 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* AI markdown output                                                         */
+/* -------------------------------------------------------------------------- */
+.markdown {
+  color: #3d3652;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.markdown > *:first-child {
+  margin-top: 0;
+}
+.markdown > *:last-child {
+  margin-bottom: 0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  color: #211c33;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 1.25rem 0 0.5rem;
+}
+.markdown h1 {
+  font-size: 1.35rem;
+}
+.markdown h2 {
+  font-size: 1.15rem;
+}
+.markdown h3 {
+  font-size: 1.02rem;
+}
+.markdown p {
+  margin: 0.55rem 0;
+}
+.markdown strong {
+  color: #2e2447;
+  font-weight: 700;
+}
+.markdown ul,
+.markdown ol {
+  padding-inline-start: 1.5rem;
+  margin: 0.65rem 0;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li {
+  margin: 0.3rem 0;
+  padding-inline-start: 0.15rem;
+}
+.markdown li > p {
+  margin: 0.2rem 0;
+}
+.markdown blockquote {
+  border-inline-start: 3px solid #c4b5fd;
+  background: #f8f5ff;
+  color: #58506b;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  margin: 0.9rem 0;
+}
+.markdown a {
+  color: #6d28d9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.markdown code {
+  background: #f1edf9;
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.86em;
+}
+.markdown pre {
+  background: #211c33;
+  color: #f5f2ff;
+  border-radius: 0.8rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.9rem 0;
+}
+.markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.markdown hr {
+  border: none;
+  border-top: 1px solid #e7e2f0;
+  margin: 1.2rem 0;
+}
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid #e7e2f0;
+  padding: 0.5rem 0.6rem;
+  text-align: start;
+}
+.markdown th {
+  background: #f7f4ff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Research document preview / print                                          */
+/* -------------------------------------------------------------------------- */
+.research-document {
+  --doc-text: #262135;
+  background: #ffffff;
+  color: var(--doc-text);
+  font-size: 15px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.research-document h1,
+.research-document h2,
+.research-document h3,
+.research-document h4 {
+  color: #1e1930;
+  font-weight: 700;
+  line-height: 1.6;
+  margin: 1.35em 0 0.55em;
+}
+.research-document h1 {
+  font-size: 1.65rem;
+}
+.research-document h2 {
+  font-size: 1.3rem;
+}
+.research-document h3 {
+  font-size: 1.1rem;
+}
+.research-document p {
+  margin: 0.65em 0;
+  text-align: justify;
+}
+[dir='ltr'] .research-document p {
+  text-align: left;
+}
+.research-document ul,
+.research-document ol {
+  padding-inline-start: 1.6rem;
+  margin: 0.7em 0;
+}
+.research-document ul {
+  list-style: disc;
+}
+.research-document ol {
+  list-style: decimal;
+}
+.research-document li {
+  margin: 0.3em 0;
+}
+.research-document blockquote {
+  border-inline-start: 3px solid #a78bfa;
+  background: #faf8ff;
+  padding: 0.7em 1em;
+  margin: 1em 0;
+  border-radius: 0.5rem;
+}
+.research-document img {
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+  border-radius: 0.5rem;
+}
+.research-document table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.92em;
+}
+.research-document th,
+.research-document td {
+  border: 1px solid #ded9e9;
+  padding: 0.5em 0.6em;
+  vertical-align: top;
+  text-align: start;
+}
+.research-document th {
+  background: #f6f3ff;
+}
+.research-document a {
+  color: #5b21b6;
+  text-decoration: underline;
+}
+.research-document .doc-chapter {
+  margin-top: 2.2em;
+}
+.research-document .doc-chapter:first-child {
+  margin-top: 0;
+}
+.research-document .doc-chapter-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #4c1d95;
+  border-bottom: 1px solid #e7e2f0;
+  padding-bottom: 0.5em;
+  margin-bottom: 0.8em;
+}
+.research-document .doc-section-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #312a4a;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+}
+.research-document .doc-bibliography-item {
+  margin: 0.65em 0;
+  padding-inline-start: 1.5em;
+  text-indent: -1.5em;
+  text-align: start;
+}
+
+.pdf-export-root {
+  position: fixed;
+  top: 0;
+  inset-inline-start: -10000px;
+  width: 794px;
+  min-height: 1123px;
+  background: #ffffff;
+  color: #262135;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pdf-export-root {
+  padding: 56px 60px;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Arial, sans-serif;
+}
+
+.pdf-export-root .doc-title-page {
+  text-align: center;
+  margin: 30px 0 60px;
+  padding-bottom: 30px;
+  border-bottom: 3px solid #6d28d9;
+}
+
+.pdf-export-root .doc-title-page h1 {
+  font-size: 2rem;
+  margin: 24px 0;
+}
+
+.pdf-export-root .doc-university {
+  font-weight: 700;
+  color: #6d28d9;
+  letter-spacing: 0.08em;
+}
+
+.pdf-export-root .doc-meta,
+.pdf-export-root .doc-date {
+  color: #6f6985;
+  font-size: 0.88rem;
+}
+
+.pdf-export-root .doc-compact-title {
+  margin-bottom: 28px;
+}
+
+.pdf-export-root .doc-section {
+  margin-top: 1.4em;
+}
+
+.pdf-export-root .doc-bibliography {
+  margin-top: 2.4em;
+  padding-top: 1.2em;
+  border-top: 1px solid #e7e2f0;
+}
+
+.pdf-export-root .doc-index {
+  margin: 1.5em 0 2.5em;
+  padding: 1em 1.2em;
+  border: 1px solid #e7e2f0;
+  border-radius: 0.5rem;
+  background: #fbfaff;
+}
+
+.pdf-export-root .doc-index h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.pdf-export-root .doc-index ol {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Misc                                                                       */
+/* -------------------------------------------------------------------------- */
+.writing-vertical {
+  writing-mode: vertical-rl;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

@@ -356,6 +356,11 @@ export const ar = {
   'assistant.subtitle':
     'اعمل كما لو أنك تجلس مع مشرف: ناقش، اسأل، ثم اكتب بنفسك. يمكنك تعديل كل اقتراح أو رفضه.',
   'assistant.progress': '{done} من {total} مراحل معتمدة',
+  'assistant.progressHint': 'هذا التقدم يحسب التوجيهات المعتمدة فقط، وليس نص البحث.',
+  'assistant.emptyDocTitle': 'اعتمدت التوجيهات، لكن البحث ما زال فارغاً',
+  'assistant.emptyDocBody':
+    'التوجيهات لا تُنسخ إلى المحرر تلقائياً. انتقل إلى محرر البحث وأدرج النصوص أو اكتبها، ثم أضف المراجع والهوامش قبل التصدير.',
+  'assistant.openEditor': 'فتح محرر البحث',
   'assistant.stepLabel': 'المرحلة {current} من {total}',
   'assistant.noteTitle': 'ملاحظاتك أو سؤالك لهذه المرحلة',
   'assistant.notePlaceholder': 'مثال: أريد إشكالية تركز على التعليم الجامعي في الجزائر بعد 2020…',
@@ -674,6 +679,7 @@ export const ar = {
   'export.verifiedBadge': 'مراجع متحقق منها',
   'export.filename': 'اسم الملف',
   'export.ready': 'جاهز للتصدير',
+  'export.notReady': 'غير جاهز — أضف محتوى',
   'export.exportHint': 'تُنشأ الملفات في متصفحك، ولا تُرسل بياناتك إلى خدمة تصدير خارجية.',
   'export.pdfNote': 'ملف PDF يُنشأ كصور عالية الدقة للحفاظ على تشكيل العربية.',
 

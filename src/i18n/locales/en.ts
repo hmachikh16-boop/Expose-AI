@@ -357,6 +357,11 @@ export const en: Record<TranslationKey, string> = {
   'assistant.subtitle':
     'Work as if you were sitting with a supervisor: discuss, ask, then write yourself. Every suggestion can be edited or rejected.',
   'assistant.progress': '{done} of {total} stages accepted',
+  'assistant.progressHint': 'This progress counts accepted guidance only, not the text of the paper.',
+  'assistant.emptyDocTitle': 'Guidance accepted, but the paper is still empty',
+  'assistant.emptyDocBody':
+    'Guidance is not copied into the editor automatically. Open the editor to insert or write the text, then add references and footnotes before exporting.',
+  'assistant.openEditor': 'Open the editor',
   'assistant.stepLabel': 'Stage {current} of {total}',
   'assistant.noteTitle': 'Your notes or question for this stage',
   'assistant.notePlaceholder': 'Example: I want a problem statement focused on higher education in Algeria after 2020…',
@@ -674,6 +679,7 @@ export const en: Record<TranslationKey, string> = {
   'export.verifiedBadge': 'Verified references',
   'export.filename': 'File name',
   'export.ready': 'Ready to export',
+  'export.notReady': 'Not ready — add content',
   'export.exportHint': 'Files are generated in your browser; your data is not sent to an external export service.',
   'export.pdfNote': 'The PDF is rendered as high-resolution images to preserve Arabic shaping.',
 

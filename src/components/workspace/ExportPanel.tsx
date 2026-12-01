@@ -41,6 +41,7 @@ export function ExportPanel({ project, updateProject }: ExportPanelProps) {
 
   const words = projectWords(project);
   const chapters = projectRootChapters(project).length;
+  const ready = words > 0;
   const unverified = project.references.filter((reference) => !reference.verified).length;
   const hasPresentation = Boolean(project.presentation && project.presentation.slides.length > 0);
   const applied = resolveStandards(profile, catalog, project.language);
@@ -128,9 +129,9 @@ export function ExportPanel({ project, updateProject }: ExportPanelProps) {
             <h2 className="font-display text-lg font-extrabold text-ink">{t('export.title')}</h2>
             <p className="mt-1 max-w-2xl text-xs leading-6 text-muted">{t('export.subtitle')}</p>
           </div>
-          <Badge variant="green">
+          <Badge variant={ready ? 'green' : 'amber'}>
             <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-            {t('export.ready')}
+            {ready ? t('export.ready') : t('export.notReady')}
           </Badge>
         </div>
 

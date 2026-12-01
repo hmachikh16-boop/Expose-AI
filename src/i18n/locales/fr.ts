@@ -357,6 +357,11 @@ export const fr: Record<TranslationKey, string> = {
   'assistant.subtitle':
     'Travaillez comme avec un directeur de mémoire : discutez, posez des questions, puis écrivez vous-même. Chaque suggestion peut être modifiée ou refusée.',
   'assistant.progress': '{done} étapes validées sur {total}',
+  'assistant.progressHint': 'Cette progression compte uniquement les conseils acceptés, pas le texte du mémoire.',
+  'assistant.emptyDocTitle': 'Conseils acceptés, mais le document est encore vide',
+  'assistant.emptyDocBody':
+    'Les conseils ne sont pas copiés automatiquement dans l’éditeur. Ouvrez l’éditeur pour insérer ou rédiger le texte, puis ajoutez les références et les notes avant l’export.',
+  'assistant.openEditor': 'Ouvrir l’éditeur',
   'assistant.stepLabel': 'Étape {current} sur {total}',
   'assistant.noteTitle': 'Vos notes ou votre question pour cette étape',
   'assistant.notePlaceholder': 'Ex. : Je veux une problématique centrée sur l’enseignement universitaire en Algérie après 2020…',
@@ -675,6 +680,7 @@ export const fr: Record<TranslationKey, string> = {
   'export.verifiedBadge': 'Références vérifiées',
   'export.filename': 'Nom du fichier',
   'export.ready': 'Prêt à exporter',
+  'export.notReady': 'Pas prêt — ajoutez du contenu',
   'export.exportHint': 'Les fichiers sont générés dans votre navigateur ; vos données ne sont pas envoyées à un service externe.',
   'export.pdfNote': 'Le PDF est généré en images haute résolution pour préserver la typographie arabe.',
 

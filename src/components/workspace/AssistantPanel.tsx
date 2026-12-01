@@ -22,7 +22,7 @@ import { ASSISTANT_STEP_IDS, type AiReply, type AiRequest, type AssistantStepId 
 import type { AssistantChatMessage, AssistantStepState, Project } from '../../lib/projects/types';
 import { getAiStatus, requestAiGuidance, AiClientError } from '../../lib/ai/client';
 import { buildLocalDemoReply } from '../../lib/ai/localDemo';
-import { createChapter, createReference, nowIso, projectRootChapters } from '../../lib/projects/factory';
+import { createChapter, createReference, nowIso, projectRootChapters, projectWords } from '../../lib/projects/factory';
 import { nextOrder, parseOutlineMarkdown } from '../../lib/projects/chapters';
 import { guidanceToHtml } from '../../lib/projects/text';
 import { useLanguage, type TranslateFn } from '../../i18n/LanguageContext';
@@ -100,6 +100,7 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
   };
   const acceptedCount = ASSISTANT_STEP_IDS.filter((id) => project.assistant.steps[id]?.status === 'accepted').length;
   const progress = Math.round((acceptedCount / ASSISTANT_STEP_IDS.length) * 100);
+  const words = projectWords(project);
   const roots = projectRootChapters(project);
   const useLocalDemo =
     aiStatus === null ||
@@ -319,6 +320,7 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
           <p className="mt-1.5 text-[10px] text-muted">
             {t('assistant.progress', { done: acceptedCount, total: ASSISTANT_STEP_IDS.length })}
           </p>
+          <p className="mt-1 text-[10px] leading-4 text-amber-700">{t('assistant.progressHint')}</p>
         </div>
         <div className="max-h-[420px] overflow-y-auto p-2 lg:max-h-none">
           {ASSISTANT_STEP_IDS.map((id, index) => {
@@ -423,6 +425,20 @@ export function AssistantPanel({ project, updateProject }: AssistantPanelProps) 
               </Button>
             </div>
           )}
+
+          {acceptedCount === ASSISTANT_STEP_IDS.length && words === 0 ? (
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+              <p className="text-xs font-bold text-amber-950">{t('assistant.emptyDocTitle')}</p>
+              <p className="mt-1 text-[11px] leading-5 text-amber-900/80">{t('assistant.emptyDocBody')}</p>
+              <Link
+                to={`/projects/${project.id}?tab=editor`}
+                className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-amber-950 underline decoration-amber-400 underline-offset-2 hover:text-brand-800"
+              >
+                {t('assistant.openEditor')}
+                <ArrowRight className="h-3 w-3 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : null}
 
           <div className="mt-5">
             <Field label={t('assistant.noteTitle')} htmlFor="assistant-note" hint={t('assistant.noteAdded')}>

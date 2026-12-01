@@ -110,7 +110,7 @@ function remapReferences(result: DraftResult, project: Project): {
   referenceIdMap: Map<string, string>;
 } {
   const referenceIdMap = new Map<string, string>();
-  const nextReferences = [...project.references];
+  const nextReferences: Reference[] = [];
   for (const reference of result.references) {
     const doi = normalizeDoi(reference.url);
     const existing = project.references.find(
@@ -119,6 +119,7 @@ function remapReferences(result: DraftResult, project: Project): {
         (item.title.trim().toLocaleLowerCase() === reference.title.trim().toLocaleLowerCase() && item.year === reference.year),
     );
     if (existing) {
+      nextReferences.push(existing);
       referenceIdMap.set(reference.id, existing.id);
     } else {
       nextReferences.push(reference);

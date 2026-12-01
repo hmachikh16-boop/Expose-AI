@@ -121,6 +121,14 @@ interface ChatInput {
   system: string;
   messages: AiChatMessage[];
   maxTokens: number;
+  temperature?: number;
+}
+
+export interface DirectCompletionRequest {
+  system: string;
+  messages: AiChatMessage[];
+  maxTokens?: number;
+  temperature?: number;
 }
 
 interface GeminiPayload {
@@ -219,7 +227,7 @@ async function callGemini(config: DirectAiConfig, input: ChatInput, signal: Abor
   const payload: GeminiPayload = {
     systemInstruction: { parts: [{ text: input.system }] },
     contents,
-    generationConfig: { temperature: 0.7, maxOutputTokens: input.maxTokens },
+    generationConfig: { temperature: input.temperature ?? 0.7, maxOutputTokens: input.maxTokens },
   };
   const data = await postJson(
     url,
@@ -260,7 +268,7 @@ async function callOpenAiCompatible(
   const payload: OpenAiPayload = {
     model: config.model,
     messages: [{ role: 'system', content: input.system }, ...input.messages],
-    temperature: 0.7,
+    temperature: input.temperature ?? 0.7,
     max_tokens: input.maxTokens,
   };
   const data = await postJson(`${baseUrl}/chat/completions`, payload, headers, signal);
@@ -290,30 +298,71 @@ function normalizeError(error: unknown): AiClientError {
   return new AiClientError('network_error');
 }
 
+async function callProvider(
+  config: DirectAiConfig,
+  input: ChatInput,
+  signal: AbortSignal,
+): Promise<string> {
+  return config.provider === 'gemini'
+    ? callGemini(config, input, signal)
+    : callOpenAiCompatible(config, input, signal);
+}
+
+/**
+ * Generic completion used by long-running features (full draft generation).
+ * The caller can cancel through `externalSignal`; the timeout still applies.
+ */
+export async function requestDirectCompletion(
+  request: DirectCompletionRequest,
+  config: DirectAiConfig,
+  timeoutMs = 120_000,
+  externalSignal?: AbortSignal,
+): Promise<string> {
+  const controller = new AbortController();
+  const onAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort();
+    else externalSignal.addEventListener('abort', onAbort, { once: true });
+  }
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const input: ChatInput = {
+      system: request.system,
+      messages: request.messages,
+      maxTokens: request.maxTokens ?? MAX_OUTPUT_TOKENS,
+      temperature: request.temperature,
+    };
+    return await callProvider(config, input, controller.signal);
+  } catch (error) {
+    throw normalizeError(error);
+  } finally {
+    clearTimeout(timeout);
+    externalSignal?.removeEventListener('abort', onAbort);
+  }
+}
+
 export async function requestDirectAi(
   request: AiRequest,
   config: DirectAiConfig,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<AiReply> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const input = buildChatInput(request);
-    const content =
-      config.provider === 'gemini'
-        ? await callGemini(config, input, controller.signal)
-        : await callOpenAiCompatible(config, input, controller.signal);
-    return {
-      content,
-      demo: false,
-      provider: config.provider,
-      model: config.model,
-    };
-  } catch (error) {
-    throw normalizeError(error);
-  } finally {
-    clearTimeout(timeout);
-  }
+  const input = buildChatInput(request);
+  const content = await requestDirectCompletion(
+    {
+      system: input.system,
+      messages: input.messages,
+      maxTokens: input.maxTokens,
+      temperature: input.temperature,
+    },
+    config,
+    timeoutMs,
+  );
+  return {
+    content,
+    demo: false,
+    provider: config.provider,
+    model: config.model,
+  };
 }
 
 /** Small, cheap request used by the "Test connection" button in Settings. */
@@ -321,22 +370,15 @@ export async function testDirectAiConnection(
   config: DirectAiConfig,
   timeoutMs = 30_000,
 ): Promise<void> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const input: ChatInput = {
+  const content = await requestDirectCompletion(
+    {
       system: 'You are a connectivity test. Follow the user instruction exactly.',
       messages: [{ role: 'user', content: 'Reply with exactly: OK' }],
       maxTokens: 256,
-    };
-    const content =
-      config.provider === 'gemini'
-        ? await callGemini(config, input, controller.signal)
-        : await callOpenAiCompatible(config, input, controller.signal);
-    if (!content.trim()) throw new AiClientError('invalid_response', 'empty_response');
-  } catch (error) {
-    throw normalizeError(error);
-  } finally {
-    clearTimeout(timeout);
-  }
+      temperature: 0,
+    },
+    config,
+    timeoutMs,
+  );
+  if (!content.trim()) throw new AiClientError('invalid_response', 'empty_response');
 }

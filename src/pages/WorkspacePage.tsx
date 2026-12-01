@@ -28,12 +28,14 @@ import { Badge } from '../components/ui/Badge';
 import { StatusBadge, WorkTypeBadge } from '../components/projects/ProjectCard';
 import { formatDate } from '../lib/utils';
 import { AssistantPanel } from '../components/workspace/AssistantPanel';
+import { DraftPanel } from '../components/workspace/DraftPanel';
 import { EditorPanel } from '../components/workspace/EditorPanel';
 import { ReferencesPanel } from '../components/workspace/ReferencesPanel';
 import { PresentationPanel } from '../components/workspace/PresentationPanel';
 import { ExportPanel } from '../components/workspace/ExportPanel';
 
 const tabs = [
+  { id: 'draft', label: 'workspace.tabDraft' },
   { id: 'assistant', label: 'workspace.tabAssistant' },
   { id: 'editor', label: 'workspace.tabEditor' },
   { id: 'references', label: 'workspace.tabReferences' },
@@ -258,6 +260,7 @@ export function WorkspacePage() {
       </div>
 
       <div className="page-container flex-1 py-6">
+        {activeTab === 'draft' ? <DraftPanel project={draft} updateProject={updateProject} /> : null}
         {activeTab === 'assistant' ? (
           <AssistantPanel project={draft} updateProject={updateProject} />
         ) : null}

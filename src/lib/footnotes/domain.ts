@@ -29,6 +29,13 @@ function first(value: string | undefined): string {
   return (value ?? '').trim();
 }
 
+function quotedTitle(title: string, french = false): string {
+  const value = title.trim();
+  if (!value) return '';
+  if (/^[«"“].*[»"”]$/.test(value)) return value;
+  return french ? `« ${value} »` : `«${value}»`;
+}
+
 export function formatFootnote(
   reference: Reference,
   number: number,
@@ -45,6 +52,7 @@ export function formatFootnote(
   const title = first(reference.title) || (language === 'fr' ? 'Sans titre' : 'بلا عنوان');
   const year = first(reference.year);
   const urlPart = settings.includeUrl && first(reference.url) ? ` — ${first(reference.url)}` : '';
+  const webUrlPart = first(reference.url) ? ` — ${first(reference.url)}` : '';
 
   if (language === 'fr' || settings.style === 'french') {
     if (kind === 'previous') {
@@ -54,12 +62,32 @@ export function formatFootnote(
     }
     if (kind === 'same' && settings.repeatRule !== 'full') {
       const label = settings.repeatRule === 'ibid' ? 'Ibid.' : author;
-      return `${n}. ${label}, ${title}${frenchPagePart}${urlPart}`;
+      return `${n}. ${label}, ${quotedTitle(title, true)}${frenchPagePart}${urlPart}`;
     }
     const place = first(reference.place);
     const publisher = first(reference.publisher);
     const edition = first(reference.edition);
-    const parts = [author, title];
+    if (reference.type === 'article') {
+      const parts = [author, quotedTitle(title, true)];
+      if (publisher) parts.push(publisher);
+      if (edition) parts.push(edition);
+      if (year) parts.push(year);
+      return `${n}. ${parts.join(', ')}${frenchPagePart}${urlPart}`;
+    }
+    if (reference.type === 'thesis') {
+      const parts = [author, quotedTitle(title, true)];
+      if (publisher) parts.push(publisher);
+      if (place) parts.push(place);
+      if (year) parts.push(year);
+      return `${n}. ${parts.join(', ')}${frenchPagePart}${urlPart}`;
+    }
+    if (reference.type === 'website') {
+      const parts = [author, quotedTitle(title, true)];
+      if (publisher) parts.push(publisher);
+      if (year) parts.push(year);
+      return `${n}. ${parts.join(', ')}${frenchPagePart}${webUrlPart}`;
+    }
+    const parts = [author, quotedTitle(title, true)];
     if (place || publisher) parts.push([place, publisher].filter(Boolean).join(' : '));
     if (edition) parts.push(`${settings.editionLabel} ${edition}`);
     if (year) parts.push(year);
@@ -73,16 +101,38 @@ export function formatFootnote(
   }
   if (kind === 'same' && settings.repeatRule !== 'full') {
     const label = settings.repeatRule === 'ibid' ? 'المصدر نفسه' : author;
-    return `${n}. ${label}، ${title}${pagePart}${urlPart}`;
+    return `${n}. ${label}، ${quotedTitle(title)}${pagePart}${urlPart}`;
   }
 
-  const parts: string[] = [author, title];
   const place = first(reference.place);
   const publisher = first(reference.publisher);
-  if (place) parts.push(`${settings.sourceLabel} ${place}`);
-  if (publisher) parts.push(publisher);
   const edition = first(reference.edition);
-  if (edition) parts.push(`${settings.editionLabel} ${edition}`);
+
+  if (reference.type === 'article') {
+    const parts = [author, quotedTitle(title)];
+    if (publisher) parts.push(publisher);
+    if (edition) parts.push(edition);
+    if (year) parts.push(year);
+    return `${n}. ${parts.join('، ')}${pagePart}${urlPart}`;
+  }
+  if (reference.type === 'thesis') {
+    const parts = [author, quotedTitle(title)];
+    if (publisher) parts.push(publisher);
+    if (place) parts.push(place);
+    if (year) parts.push(year);
+    return `${n}. ${parts.join('، ')}${pagePart}${urlPart}`;
+  }
+  if (reference.type === 'website') {
+    const parts = [author, quotedTitle(title)];
+    if (publisher) parts.push(publisher);
+    if (year) parts.push(year);
+    return `${n}. ${parts.join('، ')}${pagePart}${webUrlPart}`;
+  }
+
+  const parts: string[] = [author, quotedTitle(title)];
+  if (reference.type === 'book' && edition) parts.push(`${settings.editionLabel} ${edition}`);
+  if (publisher) parts.push(publisher);
+  if (place) parts.push(place);
   if (year) parts.push(year);
   return `${n}. ${parts.join('، ')}${pagePart}${urlPart}`;
 }

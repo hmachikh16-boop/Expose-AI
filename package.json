@@ -1,7 +1,7 @@
 {
   "name": "expose-ai",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Exposé AI — assistant académique intelligent pour étudiants universitaires",
   "scripts": {

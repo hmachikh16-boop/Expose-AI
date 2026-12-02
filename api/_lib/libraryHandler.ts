@@ -20,6 +20,8 @@ const categoryKeywords: Record<Exclude<LibraryCategoryId, 'all'>, RegExp> = {
   history: /(histor|geograph|history|géograph|archaeolog)/i,
   psychology: /(psycholog|sociolog|society|social|psychologie)/i,
   philosophy: /(philosoph|literat|art|lettres|littérature)/i,
+  environment: /(environment|ecolog|marine|ocean|climate|biodivers|environnement|climat)/i,
+  science: /(science|physics|chemistry|biology|astronom|math|sciences)/i,
   theses: /(thesis|dissertation|mémoire|thèse)/i,
   articles: /(article|journal|paper|review|revue)/i,
 };

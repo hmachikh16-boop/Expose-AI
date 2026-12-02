@@ -8,6 +8,8 @@ export const LIBRARY_CATEGORIES = [
   { id: 'history', label: { ar: 'التاريخ والجغرافيا', fr: 'Histoire et géographie', en: 'History and geography' } },
   { id: 'psychology', label: { ar: 'علم النفس والاجتماع', fr: 'Psychologie et sociologie', en: 'Psychology and sociology' } },
   { id: 'philosophy', label: { ar: 'الفلسفة والأدب', fr: 'Philosophie et littérature', en: 'Philosophy and literature' } },
+  { id: 'environment', label: { ar: 'العلوم البيئية والبحار', fr: 'Environnement et sciences marines', en: 'Environment and marine science' } },
+  { id: 'science', label: { ar: 'العلوم العامة', fr: 'Sciences', en: 'General science' } },
   { id: 'theses', label: { ar: 'رسائل الماجستير والدكتوراه', fr: 'Mémoires et thèses', en: 'Master’s and doctoral theses' } },
   { id: 'articles', label: { ar: 'المقالات والأبحاث الأكاديمية', fr: 'Articles et recherches', en: 'Articles and academic research' } },
 ] as const;
@@ -24,7 +26,7 @@ export const LIBRARY_SOURCES = [
   { id: 'openedition', label: 'OpenEdition Books', url: 'https://books.openedition.org' },
 ] as const;
 
-export type LibrarySourceId = (typeof LIBRARY_SOURCES)[number]['id'];
+export type LibrarySourceId = (typeof LIBRARY_SOURCES)[number]['id'] | 'hosted';
 
 export interface LibraryItem {
   id: string;
@@ -44,6 +46,33 @@ export interface LibraryItem {
   coverUrl?: string;
   type: 'book' | 'thesis' | 'article';
   category: LibraryCategoryId;
+}
+
+export interface CatalogBook {
+  id: string;
+  title: string;
+  authors: string[];
+  year: string;
+  publisher: string;
+  language: string;
+  license: string;
+  category: LibraryCategoryId;
+  description: string;
+  words?: number;
+  cover: string;
+  file: string;
+  hosted?: boolean;
+  downloadUrl?: string;
+  sizeBytes: number;
+  sha256?: string;
+  sourceUrl: string;
+  tags?: string[];
+}
+
+export interface HostedCatalog {
+  version: number;
+  updatedAt: string;
+  books: CatalogBook[];
 }
 
 export interface LibrarySourceStatus {

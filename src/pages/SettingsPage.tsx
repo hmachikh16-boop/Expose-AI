@@ -40,7 +40,7 @@ import { useStandards } from '../features/standards/StandardsContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useToast } from '../contexts/ToastContext';
 import { buildBackup, downloadBackup, parseBackup } from '../lib/desktop/backup';
-import { desktopAppVersion, isDesktopRuntime, isOnline } from '../lib/desktop/runtime';
+import { desktopAppVersion, isOnline, isTauriDesktop } from '../lib/desktop/runtime';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -71,7 +71,7 @@ export function SettingsPage() {
   const [showDirectKey, setShowDirectKey] = useState(false);
   const [savingAi, setSavingAi] = useState(false);
   const [testingAi, setTestingAi] = useState(false);
-  const desktop = isDesktopRuntime();
+  const desktop = isTauriDesktop();
 
   const loadStatus = useCallback(async () => {
     try {

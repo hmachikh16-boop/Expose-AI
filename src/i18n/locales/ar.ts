@@ -1155,6 +1155,7 @@ export const ar = {
   'library.externalTab': 'مصادر خارجية',
   'library.hostedCount': '{count} كتاباً متاحاً',
   'library.storageNote': 'تُحمَّل الكتب داخل مساحة التطبيق على جهازك، وتبقى متاحة دون اتصال. لا تُرفع أي بيانات إلى خادم.',
+  'library.attribution': 'المصادر: مؤسسة هنداوي/صفحات (كتب الملكية العامة) وOpenStax (رخصة CC BY 4.0). بقية الكتب المجانية تُحمَّل مباشرة من موقع الناشر.',
   'library.hostedSearch': 'ابحث في مكتبة التطبيق بالعنوان أو المؤلف أو الموضوع…',
   'library.hostedCached': 'فهرس محفوظ محلياً',
   'library.hostedSynced': 'فهرس محدَّث',

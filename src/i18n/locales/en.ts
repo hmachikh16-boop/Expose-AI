@@ -1153,6 +1153,7 @@ export const en: Record<TranslationKey, string> = {
   'library.externalTab': 'External sources',
   'library.hostedCount': '{count} books available',
   'library.storageNote': 'Books are downloaded into the app storage on your device and stay available offline. Nothing is uploaded to a server.',
+  'library.attribution': 'Sources: Hindawi Foundation/Safahat (public-domain books) and OpenStax (CC BY 4.0). Other free books are downloaded directly from the publisher.',
   'library.hostedSearch': 'Search the app library by title, author or subject…',
   'library.hostedCached': 'Cached index',
   'library.hostedSynced': 'Index up to date',

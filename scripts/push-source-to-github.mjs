@@ -32,6 +32,7 @@ const EXCLUDE = [
   /^release-assets\//,
   /^src-tauri\/target\//,
   /^src-tauri\/update-keys$/,
+  /(^|\/)keystore\.properties$/,
   /(^|\/)\.env$/,
   /(^|\/)\.env\.local$/,
   /(^|\/)\.env\..*\.local$/,
@@ -40,6 +41,8 @@ const EXCLUDE = [
   /yarn-(debug|error)\.log.*$/,
   /\.p12$/,
   /\.pfx$/,
+  /\.jks$/,
+  /\.keystore$/,
 ];
 
 function walk(dir, root, out) {

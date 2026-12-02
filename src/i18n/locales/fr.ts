@@ -1155,6 +1155,7 @@ export const fr: Record<TranslationKey, string> = {
   'library.externalTab': 'Sources externes',
   'library.hostedCount': '{count} livres disponibles',
   'library.storageNote': 'Les livres sont téléchargés dans l’espace de l’application sur votre appareil et restent disponibles hors ligne. Rien n’est envoyé à un serveur.',
+  'library.attribution': 'Sources : Fondation Hindawi/Safahat (livres du domaine public) et OpenStax (CC BY 4.0). Les autres livres gratuits sont téléchargés directement depuis l’éditeur.',
   'library.hostedSearch': 'Rechercher par titre, auteur ou sujet…',
   'library.hostedCached': 'Index en cache',
   'library.hostedSynced': 'Index à jour',

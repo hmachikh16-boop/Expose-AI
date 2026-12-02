@@ -358,6 +358,8 @@ export function LibraryPage() {
             ) : null}
           </div>
 
+          <p className="px-1 text-[10px] leading-5 text-muted">{t('library.attribution')}</p>
+
           <Card className="p-4 sm:p-5">
             <div className="relative">
               <Search className="pointer-events-none absolute inset-y-0 start-3 my-auto h-4 w-4 text-slate-400" aria-hidden="true" />

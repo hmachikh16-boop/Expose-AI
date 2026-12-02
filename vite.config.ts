@@ -66,6 +66,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       host: true,
+      watch: {
+        ignored: ['**/src-tauri/**', '**/library/**'],
+      },
     },
     build: {
       outDir: 'dist',

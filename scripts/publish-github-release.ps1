@@ -1,4 +1,4 @@
-# Publish Expose AI release to GitHub (creates repo if missing + creates release + uploads assets)
+﻿# Publish Expose AI release to GitHub (creates repo if missing + creates release + uploads assets)
 # Usage:
 #   $env:GITHUB_TOKEN = "ghp_..."   # PAT with 'repo' scope
 #   .\scripts\publish-github-release.ps1 -Owner "hmachikh16-boop" -Repo "expose-ai" -Tag "v1.0.0" -BundleDir "src-tauri/target/release/bundle/nsis"
@@ -17,14 +17,14 @@ $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; "User-Agent" = "expose
 
 # 1. Create repo if it doesn't exist
 try {
-  Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Method POST -Headers $headers -Body (@{ name = $Repo; private = $false; description = "Exposé AI - academic assistant desktop app" } | ConvertTo-Json) -ContentType "application/json" | Out-Null
+  Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Method POST -Headers $headers -Body (@{ name = $Repo; private = $false; description = "Exposأ© AI - academic assistant desktop app" } | ConvertTo-Json) -ContentType "application/json" | Out-Null
   Write-Host "Created repo $Owner/$Repo"
 } catch {
   Write-Host "Repo may already exist: $($_.Exception.Message)"
 }
 
 # 2. Create (or get) release
-$releaseBody = @{ tag_name = $Tag; name = "Exposé AI $Version"; draft = $false; prerelease = $false } | ConvertTo-Json
+$releaseBody = @{ tag_name = $Tag; name = "Exposأ© AI $Version"; draft = $false; prerelease = $false } | ConvertTo-Json
 try {
   $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Owner/$Repo/releases" -Method POST -Headers $headers -Body $releaseBody -ContentType "application/json"
 } catch {
@@ -47,4 +47,3 @@ $latestUrl = "https://github.com/$Owner/$Repo/releases/latest/download/latest.js
 Write-Host ""
 Write-Host "DONE. Set this endpoint in src-tauri/tauri.conf.json:"
 Write-Host "  $latestUrl"
-">

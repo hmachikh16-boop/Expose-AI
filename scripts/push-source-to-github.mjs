@@ -1,6 +1,7 @@
 // Push the project source tree to GitHub using the REST Git Data API (no git CLI needed).
 // Usage:
 //   GITHUB_TOKEN=ghp_... node scripts/push-source-to-github.mjs [--owner X] [--repo Y] [--branch main] [--message "..."]
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -31,6 +32,11 @@ const EXCLUDE = [
   /^\.vscode\//,
   /^release-assets\//,
   /^src-tauri\/target\//,
+  /^src-tauri\/gen\/android\/app\/build\//,
+  /^src-tauri\/gen\/android\/app\/src\/main\/jniLibs\//,
+  /^src-tauri\/gen\/android\/build\//,
+  /^src-tauri\/gen\/android\/\.gradle\//,
+  /^src-tauri\/gen\/android\/local\.properties$/,
   /^src-tauri\/update-keys$/,
   /(^|\/)keystore\.properties$/,
   /(^|\/)\.env$/,
@@ -73,9 +79,13 @@ async function request(path, options = {}, attempt = 1) {
   });
   if (!res.ok) {
     const text = await res.text();
-    const retryable = res.status >= 500 || res.status === 429 || (res.status === 403 && /rate limit/i.test(text));
-    if (retryable && attempt < 4) {
-      await new Promise((r) => setTimeout(r, attempt * 1500));
+    const rateLimited = res.status === 429 || (res.status === 403 && /rate limit/i.test(text));
+    const retryable = res.status >= 500 || rateLimited;
+    if (retryable && attempt < 8) {
+      const retryAfter = Number(res.headers.get('retry-after')) || 0;
+      const delay = retryAfter > 0 ? retryAfter * 1000 : Math.min(2000 * 2 ** (attempt - 1), 120000);
+      console.log(`  retry ${attempt}/8 in ${Math.round(delay / 1000)}s (${res.status}) ${path}`);
+      await new Promise((r) => setTimeout(r, delay));
       return request(path, options, attempt + 1);
     }
     throw new Error(`${options.method ?? 'GET'} ${path} -> ${res.status}: ${text}`);
@@ -104,18 +114,47 @@ const root = process.cwd();
 const files = walk(root, root, []).sort();
 console.log(`Pushing ${files.length} files from ${root} to ${owner}/${repo}#${branch}`);
 
-// 1. blobs
-console.log('Creating blobs...');
-const blobs = await pool(files, 8, async (rel) => {
-  const content = readFileSync(join(root, rel)).toString('base64');
+// 1. parent commit + previous tree (reuse unchanged blobs to avoid rate limits)
+let parents = [];
+const previousBlobs = new Map();
+try {
+  const ref = await request(`/repos/${owner}/${repo}/git/ref/heads/${branch}`);
+  parents = [ref.object.sha];
+  console.log(`Parent: ${ref.object.sha}`);
+  const parentCommit = await request(`/repos/${owner}/${repo}/git/commits/${ref.object.sha}`);
+  const parentTree = await request(`/repos/${owner}/${repo}/git/trees/${parentCommit.tree.sha}?recursive=1`);
+  for (const item of parentTree.tree) {
+    if (item.type === 'blob') previousBlobs.set(item.path, item.sha);
+  }
+} catch {
+  console.log('Branch does not exist yet; creating initial commit.');
+}
+
+function gitBlobSha(buffer) {
+  return createHash('sha1').update(`blob ${buffer.length}\0`).update(buffer).digest('hex');
+}
+
+const entries = files.map((rel) => {
+  const content = readFileSync(join(root, rel));
+  return { rel, content, sha: gitBlobSha(content) };
+});
+const unchanged = entries.filter((entry) => previousBlobs.get(entry.rel) === entry.sha);
+const changed = entries.filter((entry) => previousBlobs.get(entry.rel) !== entry.sha);
+console.log(`Reusing ${unchanged.length} unchanged blobs; uploading ${changed.length} changed blobs...`);
+
+// 2. blobs (sequential throttle stays under GitHub's content-creation limit)
+const blobs = unchanged.map((entry) => ({ path: entry.rel, sha: entry.sha }));
+for (const entry of changed) {
   const data = await request(`/repos/${owner}/${repo}/git/blobs`, {
     method: 'POST',
-    body: JSON.stringify({ content, encoding: 'base64' }),
+    body: JSON.stringify({ content: entry.content.toString('base64'), encoding: 'base64' }),
   });
-  return { path: rel, sha: data.sha };
-});
+  blobs.push({ path: entry.rel, sha: data.sha });
+  await new Promise((r) => setTimeout(r, 900));
+}
+console.log(`Blobs ready: ${blobs.length}`);
 
-// 2. tree
+// 3. tree
 console.log('Creating tree...');
 const treeData = await request(`/repos/${owner}/${repo}/git/trees`, {
   method: 'POST',
@@ -128,16 +167,6 @@ const treeData = await request(`/repos/${owner}/${repo}/git/trees`, {
     })),
   }),
 });
-
-// 3. parent commit (if branch exists)
-let parents = [];
-try {
-  const ref = await request(`/repos/${owner}/${repo}/git/ref/heads/${branch}`);
-  parents = [ref.object.sha];
-  console.log(`Parent: ${ref.object.sha}`);
-} catch {
-  console.log('Branch does not exist yet; creating initial commit.');
-}
 
 // 4. commit
 console.log('Creating commit...');

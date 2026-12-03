@@ -287,5 +287,5 @@ export async function exportProjectDocx(project: Project, options: DocxExportOpt
   });
 
   const blob = await Packer.toBlob(document);
-  downloadBlob(blob, safeFileName(project.title, 'docx'));
+  await downloadBlob(blob, safeFileName(project.title, 'docx'));
 }

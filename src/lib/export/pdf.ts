@@ -148,7 +148,7 @@ export async function exportProjectPdf(project: Project, options: PdfExportOptio
     }
 
     const blob = pdf.output('blob');
-    downloadBlob(blob, safeFileName(project.title, 'pdf'));
+    await downloadBlob(blob, safeFileName(project.title, 'pdf'));
   } finally {
     root.remove();
   }

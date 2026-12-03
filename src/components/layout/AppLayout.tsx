@@ -22,6 +22,8 @@ import { cn, initials } from '../../lib/utils';
 import { Logo } from '../ui/Logo';
 import { LanguageSwitcher } from '../ui/LanguageSwitcher';
 import { buttonStyles } from '../ui/Button';
+import { DeveloperSection } from './DeveloperSection';
+import { UpdateBanner } from './UpdateBanner';
 
 const navItems = [
   { to: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true },
@@ -246,6 +248,8 @@ export function AppLayout() {
           </button>
         </header>
 
+        <UpdateBanner />
+
         {isDemo ? (
           <div className="border-b border-amber-200/70 bg-amber-50/80 px-4 py-2 text-center text-[11px] font-medium text-amber-900 sm:text-xs">
             <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
@@ -261,6 +265,8 @@ export function AppLayout() {
         <main className="min-h-[calc(100dvh-4rem)]">
           <Outlet />
         </main>
+
+        <DeveloperSection />
       </div>
     </div>
   );

@@ -42,6 +42,7 @@ interface DraftPanelState {
   replaceOpen: boolean;
   sourceCount: number;
   sourceType: 'article' | 'book';
+  targetPages: number;
 }
 
 function describeError(error: unknown, t: TranslateFn): string {
@@ -152,6 +153,7 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
     replaceOpen: false,
     sourceCount: 12,
     sourceType: 'book',
+    targetPages: 5,
   });
   const abortRef = useRef<AbortController | null>(null);
 
@@ -169,6 +171,7 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
         chapterCount: bodyCount,
         sourceCount: state.sourceCount,
         sourceType: state.sourceType,
+        targetPages: state.targetPages,
         onProgress: (progress) => setState((current) => ({ ...current, progress })),
         signal: controller.signal,
       });
@@ -278,6 +281,25 @@ export function DraftPanel({ project, updateProject }: DraftPanelProps) {
             <p className="text-[10px] font-bold uppercase tracking-wide text-muted">{t('draft.chaptersLabel')}</p>
             <p className="mt-1 text-sm font-extrabold text-ink">{formatNumber(bodyCount, locale)}</p>
             <p className="mt-0.5 text-[10px] leading-4 text-muted">{t('draft.chaptersHint')}</p>
+          </div>
+          <div className="rounded-xl border border-line bg-slate-50/70 px-3.5 py-3">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-muted">{t('draft.pagesLabel')}</p>
+            <select
+              value={state.targetPages}
+              onChange={(event) =>
+                setState((current) => ({ ...current, targetPages: Number(event.target.value) || 5 }))
+              }
+              disabled={state.busy}
+              className="mt-1 h-9 w-full rounded-lg border border-line bg-white px-2.5 text-sm font-bold text-ink outline-none focus:border-brand-400"
+              aria-label={t('draft.pagesLabel')}
+            >
+              {[4, 5, 6, 8, 10, 12, 15, 20].map((count) => (
+                <option key={count} value={count}>
+                  {formatNumber(count, locale)}
+                </option>
+              ))}
+            </select>
+            <p className="mt-0.5 text-[10px] leading-4 text-muted">{t('draft.pagesHint')}</p>
           </div>
           <div className="rounded-xl border border-line bg-slate-50/70 px-3.5 py-3">
             <p className="text-[10px] font-bold uppercase tracking-wide text-muted">{t('draft.sourcesLabel')}</p>

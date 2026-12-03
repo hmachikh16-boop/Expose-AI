@@ -389,8 +389,10 @@ export function StandardsPage() {
                   variant="ghost"
                   size="iconSm"
                   onClick={() => {
-                    downloadBlob(new Blob([exportProfile()], { type: 'application/json' }), 'expose-standards.json');
-                    toast({ variant: 'success', title: t('standards.exportProfile') });
+                    void (async () => {
+                      await downloadBlob(new Blob([exportProfile()], { type: 'application/json' }), 'expose-standards.json');
+                      toast({ variant: 'success', title: t('standards.exportProfile') });
+                    })();
                   }}
                   aria-label={t('standards.exportProfile')}
                   title={t('standards.exportProfile')}

@@ -90,7 +90,7 @@ export function SettingsPage() {
     void desktopAppVersion().then(setAppVersion);
   }, [desktop]);
 
-  const exportBackupFile = () => {
+  const exportBackupFile = async () => {
     setExporting(true);
     try {
       const backup = buildBackup({
@@ -99,7 +99,7 @@ export function SettingsPage() {
         standards: standardsProfile,
         preferences: { language },
       });
-      downloadBackup(backup);
+      await downloadBackup(backup);
       toast({ variant: 'success', title: t('settings.exported') });
     } catch {
       toast({ variant: 'error', title: t('common.error') });

@@ -34,7 +34,45 @@ export function safeFileName(input: string, extension: string): string {
   return `${base}.${extension}`;
 }
 
-export function downloadBlob(blob: Blob, filename: string): void {
+async function shareBlobFile(blob: Blob, filename: string): Promise<boolean> {
+  try {
+    const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+    const nav = navigator as Navigator & { canShare?: (data?: ShareData) => boolean; share?: (data?: ShareData) => Promise<void> };
+    if (nav.canShare && nav.share && nav.canShare({ files: [file] })) {
+      await nav.share({ files: [file], title: filename });
+      return true;
+    }
+  } catch {
+    // user cancelled or share unsupported
+  }
+  return false;
+}
+
+async function saveBlobTauri(blob: Blob, filename: string): Promise<boolean> {
+  try {
+    const { isDesktopRuntime } = await import('./desktop/runtime');
+    if (!isDesktopRuntime()) return false;
+    const { save } = await import('@tauri-apps/plugin-dialog');
+    const { writeFile } = await import('@tauri-apps/plugin-fs');
+    const ext = filename.split('.').pop()?.toLowerCase() || '';
+    const filters = ext ? [{ name: ext.toUpperCase(), extensions: [ext] }] : undefined;
+    const path = await save({ defaultPath: filename, filters });
+    if (!path) return true; // user cancelled
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    await writeFile(path, bytes);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function downloadBlob(blob: Blob, filename: string): Promise<void> {
+  const { isMobileRuntime } = await import('./desktop/runtime');
+  if (isMobileRuntime()) {
+    if (await shareBlobFile(blob, filename)) return;
+    if (await saveBlobTauri(blob, filename)) return;
+  }
+  if (await saveBlobTauri(blob, filename)) return;
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

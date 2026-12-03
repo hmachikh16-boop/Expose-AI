@@ -45,6 +45,7 @@ export interface GenerateDraftOptions {
   chapterCount?: number;
   sourceCount?: number;
   sourceType?: 'article' | 'book';
+  targetPages?: number;
   onProgress?: (progress: DraftProgress) => void;
   signal?: AbortSignal;
 }
@@ -422,23 +423,39 @@ Mandatory rules:
 9. Include 1-2 short direct quotes ("...") from the sources in each section, followed by [[S1|pages]], to document the text.`;
 }
 
-function writingInstructions(kind: DraftSection['kind'], project: Project): string {
+function sectionWordTarget(kind: DraftSection['kind'], targetPages: number | undefined, totalSections: number): { min: number; max: number } {
+  if (!targetPages) {
+    if (kind === 'intro') return { min: 550, max: 750 };
+    if (kind === 'conclusion') return { min: 400, max: 600 };
+    return { min: 750, max: 1000 };
+  }
+  const totalWords = Math.max(900, Math.round(targetPages * 275));
+  const intro = Math.max(250, Math.round(totalWords * 0.16));
+  const conclusion = Math.max(220, Math.round(totalWords * 0.14));
+  const bodySections = Math.max(1, totalSections - 2);
+  const body = Math.max(280, Math.round((totalWords - intro - conclusion) / bodySections));
+  const base = kind === 'intro' ? intro : kind === 'conclusion' ? conclusion : body;
+  return { min: Math.max(180, Math.round(base * 0.85)), max: Math.max(260, Math.round(base * 1.15)) };
+}
+
+function writingInstructions(kind: DraftSection['kind'], project: Project, target: { min: number; max: number }): string {
+  const range = project.language === 'ar' ? `${target.min} إلى ${target.max} كلمة` : `${target.min} to ${target.max} words`;
   if (project.language === 'ar') {
     if (kind === 'intro') {
-      return 'اكتب مقدمة أكاديمية تشمل: تمهيداً للموضوع، طرح الإشكالية، الأسئلة الفرعية، الفرضيات، المنهج المتبع، وهيكل البحث. استشهد بـ 3 إلى 5 مصادر. أدرج 1-2 اقتباساً مباشراً («...») من المصادر. الطول: 550 إلى 750 كلمة.';
+      return `اكتب مقدمة أكاديمية تتضمن: السياق، الإشكالية، أسئلة البحث، الفرضيات، المنهج، وخطة البحث. استشهد بـ 3 إلى 5 مصادر. أدرج اقتباسين مباشرين قصيرين ("...") من المصادر. الطول: ${range}.`;
     }
     if (kind === 'conclusion') {
-      return 'اكتب خاتمة تلخص النتائج، تجيب عن الإشكالية، تقيّم الفرضيات، وتقدم توصيات وآفاقاً. لا تضف معلومات جديدة. استشهد بـ 2 إلى 3 مصادر عند الحاجة. أدرج اقتباساً مباشراً (1 جملة) من مصدر. الطول: 400 إلى 600 كلمة.';
+      return `اكتب خاتمة تلخص النتائج، تجيب عن الإشكالية، تقيم الفرضيات، وتقدم توصيات وآفاقًا. لا تضف معلومات جديدة. استشهد بـ 2 إلى 3 مصادر عند الحاجة. أدرج اقتباسًا مباشرًا قصيرًا (واحدًا) من مصدر. الطول: ${range}.`;
     }
-    return 'اكتب فصلاً مترابطاً بعناوين فرعية، وحلّل المعلومات بدل الاكتفاء بوصفها. اربط الفصل بما قبله وبالإشكالية. استشهد بـ 4 إلى 6 مصادر. أدرج 1-2 اقتباساً مباشراً («...») من المصادر، متبوعاً بـ [[S1|صفحات]]. الطول: 750 إلى 1000 كلمة.';
+    return `اكتب فصلاً أكاديميًا مترابطًا بعناوين فرعية. حلّل بدل الاكتفاء بالوصف. اربطه بالإشكالية والفرضيات. استشهد بـ 4 إلى 6 مصادر. أدرج 1-2 اقتباسين مباشرين قصيرين ("...") من المصادر متبوعين بـ [[S1|صفحة]]. الطول: ${range}.`;
   }
   if (kind === 'intro') {
-    return 'Write an academic introduction with context, problem statement, research questions, hypotheses, method and paper structure. Cite 3 to 5 sources. Include 1-2 short direct quotes ("...") from sources. Length: 550 to 750 words.';
+    return `Write an academic introduction with context, problem statement, research questions, hypotheses, method and paper structure. Cite 3 to 5 sources. Include 1-2 short direct quotes ("...") from sources. Length: ${range}.`;
   }
   if (kind === 'conclusion') {
-    return 'Write a conclusion summarizing findings, answering the problem, assessing hypotheses and giving recommendations and perspectives. Do not add new information. Cite 2 to 3 sources when needed. Include one short direct quote. Length: 400 to 600 words.';
+    return `Write a conclusion summarizing findings, answering the problem, assessing hypotheses and giving recommendations and perspectives. Do not add new information. Cite 2 to 3 sources when needed. Include one short direct quote. Length: ${range}.`;
   }
-  return 'Write a coherent chapter with subheadings. Analyse rather than merely describe. Link it to the problem statement. Cite 4 to 6 sources. Include 1-2 short direct quotes ("...") from sources, followed by [[S1|pages]]. Length: 750 to 1000 words.';
+  return `Write a coherent chapter with subheadings. Analyse rather than merely describe. Link it to the problem statement. Cite 4 to 6 sources. Include 1-2 short direct quotes ("...") from sources, followed by [[S1|pages]]. Length: ${range}.`;
 }
 
 function writingUserPrompt(
@@ -449,8 +466,10 @@ function writingUserPrompt(
   total: number,
   sources: SourceCandidate[],
   previousTail: string,
+  targetPages: number | undefined,
 ): string {
   const kind = sectionKind(index, total);
+  const target = sectionWordTarget(kind, targetPages, total);
   const outline = plan.chapters
     .map((chapter, chapterIndex) => `${chapterIndex + 1}. ${chapter.title} — ${chapter.sections.join('؛ ')}`)
     .join('\n');
@@ -478,7 +497,7 @@ ${sourcesBlock(sources)}
 
 ${previousTail ? `آخر ما كُتب في القسم السابق (للسياق فقط، لا تنسخه):\n${previousTail}\n` : ''}
 
-التعليمات: ${writingInstructions(kind, project)}
+التعليمات: ${writingInstructions(kind, project, target)}
 
 اكتب الآن نص القسم كاملاً. لا تضع عنوان القسم في البداية، ولا تكتب قائمة مراجع.`;
   }
@@ -502,7 +521,7 @@ ${sourcesBlock(sources)}
 
 ${previousTail ? `End of the previous section (context only, do not copy):\n${previousTail}\n` : ''}
 
-Instructions: ${writingInstructions(kind, project)}
+Instructions: ${writingInstructions(kind, project, target)}
 
 Write the full section now. Do not start with the section title and do not add a bibliography.`;
 }
@@ -517,6 +536,7 @@ async function writeSection(
   previousTail: string,
   config: DirectAiConfig,
   startNumber: number,
+  targetPages: number | undefined,
   signal?: AbortSignal,
 ): Promise<{ section: DraftSection; footnotes: Footnote[]; nextNumber: number }> {
   const kind = sectionKind(index, total);
@@ -527,7 +547,7 @@ async function writeSection(
       : kind === 'conclusion'
         ? plan.conclusionTitle
         : chapter?.title ?? defaultChapterTitle(project.language, index);
-  const prompt = writingUserPrompt(project, plan, title, index, total, sources, previousTail);
+  const prompt = writingUserPrompt(project, plan, title, index, total, sources, previousTail, targetPages);
 
   let best: { html: string; footnotes: Footnote[]; nextNumber: number; citationCount: number; referenceIds: string[]; words: number } | null =
     null;
@@ -585,6 +605,7 @@ export async function generateFullDraft(options: GenerateDraftOptions): Promise<
   const chapterCount = clamp(options.chapterCount ?? project.chaptersCount, 1, 8);
   const sourceCount = clamp(options.sourceCount ?? 12, MIN_SOURCE_COUNT, MAX_SOURCE_COUNT);
   const sourceType = options.sourceType ?? 'book';
+  const targetPages = options.targetPages ? clamp(options.targetPages, 3, 30) : undefined;
   const typeFilter = sourceType === 'book' ? 'book|book-chapter' : 'article';
 
   const progress = (next: DraftProgress) => onProgress?.(next);
@@ -639,6 +660,7 @@ export async function generateFullDraft(options: GenerateDraftOptions): Promise<
       previousTail,
       config,
       nextNumber,
+      targetPages,
       signal,
     );
     sections.push(result.section);

@@ -25,8 +25,8 @@ export function buildBackup(input: Omit<DesktopBackup, 'app' | 'schemaVersion' |
   };
 }
 
-export function downloadBackup(backup: DesktopBackup): void {
-  downloadBlob(
+export async function downloadBackup(backup: DesktopBackup): Promise<void> {
+  await downloadBlob(
     new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }),
     `expose-ai-backup-${backup.createdAt.slice(0, 10)}.json`,
   );

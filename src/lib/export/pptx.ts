@@ -1,6 +1,6 @@
 import PptxGenJS from 'pptxgenjs';
 import type { PresentationTemplateId, Project, Slide } from '../projects/types';
-import { safeFileName } from '../utils';
+import { downloadBlob, safeFileName } from '../utils';
 
 const themes: Record<PresentationTemplateId, { primary: string; accent: string; bg: string; text: string }> = {
   violet: { primary: '5B21B6', accent: '8B5CF6', bg: 'F8F7FC', text: '211C33' },
@@ -165,5 +165,8 @@ export async function exportPresentationPptx(project: Project): Promise<void> {
     addContentSlide(pptx, project, slideData, index, theme);
   });
 
-  await pptx.writeFile({ fileName: safeFileName(project.title, 'pptx') });
+  const fileName = safeFileName(project.title, 'pptx');
+  const out = await pptx.write({ outputType: 'blob' });
+  if (!(out instanceof Blob)) throw new Error('pptx_export_failed');
+  await downloadBlob(out, fileName);
 }

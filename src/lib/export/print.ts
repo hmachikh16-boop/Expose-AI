@@ -19,12 +19,14 @@ table { width: 100%; border-collapse: collapse; margin: 14px 0; }
 th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: start; }
 th { background: #f6f3ff; }
 .doc-title-page { text-align: center; margin: 60px 0 70px; padding-bottom: 30px; border-bottom: 3px solid #6d28d9; }
+.doc-title-page p { text-align: center; }
 .doc-title-page h1 { margin: 20px 0; }
-.doc-university { font-weight: bold; color: #6d28d9; letter-spacing: 0.08em; }
+.doc-university { font-weight: bold; color: #6d28d9; }
+[dir='ltr'] .doc-university { letter-spacing: 0.08em; }
 .doc-meta, .doc-date { color: #6f6985; font-size: 11pt; }
 .doc-chapter { page-break-inside: auto; }
 .doc-chapter h2 { page-break-after: avoid; }
-.doc-bibliography-item { padding-inline-start: 20px; text-indent: -20px; }
+.doc-bibliography-item { padding-inline-start: 20px; text-indent: -20px; text-align: start; }
 .doc-index { margin: 24px 0; padding: 14px 18px; border: 1px solid #e7e2f0; border-radius: 8px; background: #fbfaff; }
 .doc-index h2 { margin-top: 0; font-size: 15pt; }
 a { color: #5b21b6; }

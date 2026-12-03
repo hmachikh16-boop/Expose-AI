@@ -1,9 +1,9 @@
 {
   "name": "expose-ai",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "type": "module",
-  "description": "Exposأ© AI â€” assistant acadأ©mique intelligent pour أ©tudiants universitaires",
+  "description": "Exposé AI — assistant académique intelligent pour étudiants universitaires",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

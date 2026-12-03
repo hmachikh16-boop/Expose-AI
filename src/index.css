@@ -514,6 +514,10 @@
   border-bottom: 3px solid #6d28d9;
 }
 
+.pdf-export-root .doc-title-page p {
+  text-align: center;
+}
+
 .pdf-export-root .doc-title-page h1 {
   font-size: 2rem;
   margin: 24px 0;
@@ -522,6 +526,9 @@
 .pdf-export-root .doc-university {
   font-weight: 700;
   color: #6d28d9;
+}
+
+[dir='ltr'] .pdf-export-root .doc-university {
   letter-spacing: 0.08em;
 }
 

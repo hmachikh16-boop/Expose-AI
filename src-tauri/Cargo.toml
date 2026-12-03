@@ -1,8 +1,8 @@
 [package]
 name = "expose-ai"
-version = "1.1.1"
-description = "Exposأ© AI â€” academic desktop application for Algerian students"
-authors = ["Exposأ© AI"]
+version = "1.1.2"
+description = "Exposé AI — assistant académique intelligent pour étudiants universitaires"
+authors = ["Exposé AI"]
 edition = "2021"
 rust-version = "1.77.2"
 

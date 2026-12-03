@@ -6,7 +6,8 @@ import { useToast } from '../../contexts/ToastContext';
 import { isTauriDesktop } from '../../lib/desktop/runtime';
 import { Button } from '../ui/Button';
 
-const CHECK_DELAY_MS = 4_000;
+const CHECK_DELAY_MS = 1_500;
+const RETRY_DELAY_MS = 30_000;
 
 /**
  * Silently checks for a new desktop release shortly after launch. When one is
@@ -23,20 +24,35 @@ export function UpdateBanner() {
   useEffect(() => {
     if (!isTauriDesktop()) return;
     let active = true;
+    let retryTimer: number | undefined;
+
+    const runCheck = async () => {
+      try {
+        const { check } = await import('@tauri-apps/plugin-updater');
+        const found = await check();
+        if (active && found) setUpdate(found);
+        return Boolean(found);
+      } catch {
+        // Offline or a transient GitHub error: try again shortly.
+        return false;
+      }
+    };
+
     const timer = window.setTimeout(() => {
       void (async () => {
-        try {
-          const { check } = await import('@tauri-apps/plugin-updater');
-          const found = await check();
-          if (active && found) setUpdate(found);
-        } catch {
-          // Offline or a transient GitHub error: try again on the next launch.
+        const found = await runCheck();
+        if (active && !found) {
+          retryTimer = window.setTimeout(() => {
+            if (active) void runCheck();
+          }, RETRY_DELAY_MS);
         }
       })();
     }, CHECK_DELAY_MS);
+
     return () => {
       active = false;
       window.clearTimeout(timer);
+      if (retryTimer) window.clearTimeout(retryTimer);
     };
   }, []);
 

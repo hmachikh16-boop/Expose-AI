@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "books": [
     {
       "id": "hindawi-40750282",
@@ -889,6 +889,299 @@
         "علم البيانات",
         "Data Science",
         "OpenStax"
+      ]
+    },
+    {
+      "id": "hindawi-48149074",
+      "title": "الذكاء الاصطناعي: مقدمة قصيرة جدًّا",
+      "authors": [
+        "مارجريت إيه بودين"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يتناول هذا الكتاب تاريخَ الذكاء الاصطناعي ونجاحاته وحدوده وأهدافه المستقبلية، ويستعرض التحديات الفلسفية والتكنولوجية المرتبطة به، إضافة إلى مناقشة ما إذا كانت البرامج ذكية بحق أو واعية وكيف ساعد الذكاء الاصطناعي في فهم العقول البشرية والحيوانية.",
+      "words": 43022,
+      "cover": "https://downloads.hindawi.org/covers/304x406/48149074.jpg",
+      "file": "hindawi-48149074.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/48149074.pdf",
+      "sizeBytes": 4996577,
+      "sourceUrl": "https://www.safahat.org/books/48149074/",
+      "tags": [
+        "تكنولوجيا",
+        "ذكاء اصطناعي"
+      ]
+    },
+    {
+      "id": "hindawi-13139359",
+      "title": "الخوارزميات",
+      "authors": [
+        "بانوس لوريداس"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "مقدمة مبسطة عن الخوارزميات وأهم تطبيقاتها، من التمثيلات البيانية والشبكات إلى البحث والفرز وخوارزمية بيج رانك والتعلم العميق، مع أمثلة واضحة لغير المتخصصين.",
+      "words": 45667,
+      "cover": "https://downloads.hindawi.org/covers/304x406/13139359.jpg",
+      "file": "hindawi-13139359.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/13139359.pdf",
+      "sizeBytes": 9718076,
+      "sourceUrl": "https://www.safahat.org/books/13139359/",
+      "tags": [
+        "تكنولوجيا",
+        "خوارزميات"
+      ]
+    },
+    {
+      "id": "hindawi-13726364",
+      "title": "علم الكمبيوتر: مقدمة قصيرة جدًّا",
+      "authors": [
+        "سوبراتا داسجوبتا"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يقدم هذا الكتاب الأساس المفاهيمي لعلم الكمبيوتر، ويتناول الخوارزميات والبرمجة والمعالجة التسلسلية والمتوازية ومعمارية الكمبيوتر والحوسبة الاستدلالية والتفكير الحوسبي.",
+      "words": 33729,
+      "cover": "https://downloads.hindawi.org/covers/304x406/13726364.jpg",
+      "file": "hindawi-13726364.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/13726364.pdf",
+      "sizeBytes": 7516350,
+      "sourceUrl": "https://www.safahat.org/books/13726364/",
+      "tags": [
+        "تكنولوجيا",
+        "علوم الحاسب"
+      ]
+    },
+    {
+      "id": "hindawi-60592846",
+      "title": "علم الروبوتات: مقدمة قصيرة جدًّا",
+      "authors": [
+        "آلان وينفيلد"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يستعرض الكتاب أساسيات علم الروبوتات وكيف تعمل الروبوتات، من مكوناتها وأدوارها الحالية إلى الروبوتات الحيوية والبشرية وأسراب الروبوتات ومستقبل هذا المجال.",
+      "words": 35172,
+      "cover": "https://downloads.hindawi.org/covers/304x406/60592846.jpg",
+      "file": "hindawi-60592846.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/60592846.pdf",
+      "sizeBytes": 28019428,
+      "sourceUrl": "https://www.safahat.org/books/60592846/",
+      "tags": [
+        "تكنولوجيا",
+        "روبوتات"
+      ]
+    },
+    {
+      "id": "hindawi-70929638",
+      "title": "البيانات الضخمة: مقدمة قصيرة جدًّا",
+      "authors": [
+        "دون إي هولمز"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يشرح الكتاب مفهوم البيانات الضخمة وخصائصها وتخزينها وتحليلها وتأثيرها في الطب والشركات والأمن والمجتمع، مع مناقشة القضايا الأخلاقية المرتبطة بها.",
+      "words": 32758,
+      "cover": "https://downloads.hindawi.org/covers/304x406/70929638.jpg",
+      "file": "hindawi-70929638.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/70929638.pdf",
+      "sizeBytes": 1356842,
+      "sourceUrl": "https://www.safahat.org/books/70929638/",
+      "tags": [
+        "تكنولوجيا",
+        "بيانات"
+      ]
+    },
+    {
+      "id": "hindawi-42580475",
+      "title": "علم التشفير: مقدمة قصيرة جدًّا",
+      "authors": [
+        "فريد بايبر",
+        "شون ميرفي"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "مقدمة مبسطة لعلم التشفير وتاريخه وخوارزمياته الحديثة وإدارة المفاتيح واستخداماته العملية في حماية البيانات والتحقق منها في الحياة اليومية.",
+      "words": 37229,
+      "cover": "https://downloads.hindawi.org/covers/304x406/42580475.jpg",
+      "file": "hindawi-42580475.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/42580475.pdf",
+      "sizeBytes": 12891137,
+      "sourceUrl": "https://www.safahat.org/books/42580475/",
+      "tags": [
+        "تكنولوجيا",
+        "أمن معلومات"
+      ]
+    },
+    {
+      "id": "hindawi-29257536",
+      "title": "المعلومات: مقدمة قصيرة جدًّا",
+      "authors": [
+        "لوتشانو فلوريدي"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يستكشف الكتاب مفهوم المعلومات من جوانبه الرياضية والدلالية والفيزيائية والبيولوجية والاقتصادية والأخلاقية، ويبين أثرها العميق في حياتنا اليومية.",
+      "words": 32674,
+      "cover": "https://downloads.hindawi.org/covers/304x406/29257536.jpg",
+      "file": "hindawi-29257536.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/29257536.pdf",
+      "sizeBytes": 9705596,
+      "sourceUrl": "https://www.safahat.org/books/29257536/",
+      "tags": [
+        "تكنولوجيا",
+        "معلومات"
+      ]
+    },
+    {
+      "id": "hindawi-25350464",
+      "title": "ذكاء اصطناعي متوافق مع البشر: حتى لا تفرض الآلات سيطرتها على العالم",
+      "authors": [
+        "ستيوارت راسل"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يناقش ستيوارت راسل مخاطر الذكاء الاصطناعي المتقدم وكيفية تصميم أنظمة ذكاء اصطناعي نافعة ومتوافقة مع القيم والأهداف البشرية، بدلًا من السعي إلى آلات تسعى لتحقيق أهدافها الخاصة.",
+      "words": 102723,
+      "cover": "https://downloads.hindawi.org/covers/304x406/25350464.jpg",
+      "file": "hindawi-25350464.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/25350464.pdf",
+      "sizeBytes": 16223300,
+      "sourceUrl": "https://www.safahat.org/books/25350464/",
+      "tags": [
+        "تكنولوجيا",
+        "ذكاء اصطناعي"
+      ]
+    },
+    {
+      "id": "hindawi-69241384",
+      "title": "الطوفان الرقمي: كيف يؤثر على حياتنا وحريتنا وسعادتنا",
+      "authors": [
+        "هال أبلسون",
+        "هاري لويس",
+        "كين ليدين"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "ملكية عامة / رخصة مفتوحة",
+      "category": "engineering",
+      "description": "يتناول الكتاب آثار الانفجار الرقمي على الخصوصية والحرية والأمن والملكية الفكرية والحياة اليومية، وكيف تغيّر البيانات والتقنية علاقتنا بالعالم.",
+      "words": 121668,
+      "cover": "https://downloads.hindawi.org/covers/304x406/69241384.jpg",
+      "file": "hindawi-69241384.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/69241384.pdf",
+      "sizeBytes": 32903652,
+      "sourceUrl": "https://www.safahat.org/books/69241384/",
+      "tags": [
+        "تكنولوجيا",
+        "مجتمع رقمي"
+      ]
+    },
+    {
+      "id": "hindawi-83063951",
+      "title": "الكون الرقمي: الثورة العالمية في الاتصالات",
+      "authors": [
+        "بيتر بي سيل"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يتتبع الكتاب تطور تكنولوجيات الاتصالات والمعلومات الرقمية من التلغراف إلى الإنترنت والهواتف المحمولة، ويناقش آثارها الاجتماعية والثقافية والسياسية.",
+      "words": 79839,
+      "cover": "https://downloads.hindawi.org/covers/304x406/83063951.jpg",
+      "file": "hindawi-83063951.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/83063951.pdf",
+      "sizeBytes": 5519853,
+      "sourceUrl": "https://www.safahat.org/books/83063951/",
+      "tags": [
+        "تكنولوجيا",
+        "اتصالات"
+      ]
+    },
+    {
+      "id": "hindawi-16479648",
+      "title": "الطباعة الثلاثية الأبعاد: ميلاد ثورة صناعية جديدة",
+      "authors": [
+        "هود ليبسن",
+        "ميلبا كيرمان"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "متاح مجانًا للتحميل من الناشر",
+      "category": "engineering",
+      "description": "يعرض الكتاب إمكانات الطباعة ثلاثية الأبعاد في التصنيع والطب والتعليم والتصميم، وكيف يمكن لهذه التقنية أن تغيّر الاقتصاد والإنتاج والحياة اليومية.",
+      "words": 83976,
+      "cover": "https://downloads.hindawi.org/covers/304x406/16479648.jpg",
+      "file": "hindawi-16479648.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/16479648.pdf",
+      "sizeBytes": 3848695,
+      "sourceUrl": "https://www.safahat.org/books/16479648/",
+      "tags": [
+        "تكنولوجيا",
+        "تصنيع"
+      ]
+    },
+    {
+      "id": "hindawi-97027908",
+      "title": "الكود المنظِّم للفضاء الإلكتروني: الإصدار ٢٫٠",
+      "authors": [
+        "لورنس لسيج"
+      ],
+      "year": "",
+      "publisher": "مؤسسة هنداوي",
+      "language": "ar",
+      "license": "ملكية عامة / رخصة مفتوحة",
+      "category": "engineering",
+      "description": "يناقش لورنس لسيج كيف ينظم الكود البرمجي سلوكنا في الفضاء الإلكتروني، وكيف تتقاطع البنية التقنية مع القانون والسوق والمعايير الاجتماعية في تشكيل الحرية والرقابة على الإنترنت.",
+      "words": 172832,
+      "cover": "https://downloads.hindawi.org/covers/304x406/97027908.jpg",
+      "file": "hindawi-97027908.pdf",
+      "hosted": false,
+      "downloadUrl": "https://downloads.hindawi.org/books/97027908.pdf",
+      "sizeBytes": 8913739,
+      "sourceUrl": "https://www.safahat.org/books/97027908/",
+      "tags": [
+        "تكنولوجيا",
+        "إنترنت",
+        "قانون"
       ]
     }
   ]

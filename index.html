@@ -1,1 +1,443 @@
-utf8
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Exposé AI — مساعد أكاديمي ذكي لطلبة الجامعات. حمّل تطبيق Windows أو Android وأنشئ بحثك وعرضك الأكاديمي بسهولة." />
+  <meta name="theme-color" content="#6d28d9" />
+  <meta property="og:title" content="Exposé AI — مساعدك الأكاديمي الذكي" />
+  <meta property="og:description" content="حمّل تطبيق Exposé AI على Windows أو Android. بحث، تحرير، تهميش المصادر، تصدير PDF، ومكتبة موثوقة." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hmachikh16-boop.github.io/Expose-AI/" />
+  <link rel="canonical" href="https://hmachikh16-boop.github.io/Expose-AI/" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>Exposé AI — تحميل التطبيق</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Exposé AI",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Windows, Android",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "DZD" },
+    "description": "مساعد أكاديمي ذكي لطلبة الجامعات لإنشاء البحوث والعروض الأكاديمية وتوثيق المصادر والتصدير إلى PDF.",
+    "author": { "@type": "Person", "name": "حمادوش شيخ" },
+    "url": "https://hmachikh16-boop.github.io/Expose-AI/"
+  }
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#faf8ff; --bg2:#f3efff; --ink:#1f1833; --muted:#6b6580; --line:#e7e1f3;
+      --brand:#6d28d9; --brand2:#7c3aed; --brand-soft:#efe9ff; --white:#fff;
+      --ok:#059669; --shadow:0 10px 30px rgba(45,24,90,.08); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .nav{position:sticky;top:0;z-index:30;background:rgba(250,248,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,225,243,.8)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--ink)}
+    .brand img{width:42px;height:42px;border-radius:14px;box-shadow:0 6px 16px rgba(109,40,217,.18)}
+    .brand small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:-4px}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .nav-links a{padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:700;font-size:14px}
+    .nav-links a:hover{background:var(--white);color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:16px;font-weight:800;font-size:15px;border:1px solid transparent;transition:.2s ease;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),#8b5cf6);color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.24)}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(109,40,217,.30)}
+    .btn-secondary{background:var(--white);border-color:var(--line);color:var(--ink)}
+    .btn-secondary:hover{border-color:#cfc2f0;background:var(--brand-soft);color:var(--brand)}
+    .hero{padding:56px 0 28px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:13px;font-weight:800;border:1px solid #e4d9ff}
+    h1{font-size:clamp(32px,5vw,58px);line-height:1.2;margin:18px 0 14px;letter-spacing:-.02em}
+    .hero p{font-size:18px;color:var(--muted);max-width:700px;margin:0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-note{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+    .hero-note span{display:inline-flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+    .hero-card{background:linear-gradient(180deg,#fff,#f7f3ff);border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:var(--shadow)}
+    .app-preview{background:linear-gradient(180deg,#7c3aed,#5b21b6);border-radius:26px;padding:26px;color:#fff;min-height:360px;position:relative;overflow:hidden}
+    .app-preview:before{content:"";position:absolute;inset:auto -60px -60px auto;width:220px;height:220px;background:rgba(255,255,255,.09);border-radius:50%}
+    .app-preview .badge{display:inline-flex;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px;font-weight:800}
+    .app-preview h2{margin:18px 0 8px;font-size:28px;line-height:1.35}
+    .app-preview p{margin:0;color:rgba(255,255,255,.86);font-size:14px}
+    .mock-list{margin-top:26px;display:grid;gap:10px}
+    .mock-item{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);padding:12px 14px;border-radius:14px;font-size:13px;font-weight:700}
+    section{padding:34px 0}
+    .section-head{margin-bottom:22px}
+    .section-head h2{font-size:clamp(26px,3.5vw,40px);margin:0 0 8px;line-height:1.3}
+    .section-head p{margin:0;color:var(--muted);font-size:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 4px 14px rgba(45,24,90,.04)}
+    .download-card{padding:28px}
+    .platform{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--bg2);color:var(--brand);font-size:12px;font-weight:800;margin-bottom:14px}
+    .download-card h3{margin:0 0 8px;font-size:28px}
+    .download-card p{margin:0;color:var(--muted)}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+    .meta span{padding:7px 10px;border-radius:10px;background:#f7f5fb;border:1px solid var(--line);font-size:12px;font-weight:700;color:#4f4863}
+    .download-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .feature .icon{width:48px;height:48px;border-radius:16px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+    .feature h3{margin:0 0 6px;font-size:20px}
+    .feature p{margin:0;color:var(--muted);font-size:15px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .about .card p{color:var(--muted);margin:0}
+    .about .card p+p{margin-top:12px}
+    .list{margin:0;padding:0 18px 0 0;color:var(--muted)}
+    .list li+li{margin-top:8px}
+    .legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .legal-card h3{margin:0 0 10px;font-size:20px}
+    .legal-card p,.legal-card li{color:var(--muted);font-size:14px}
+    .legal-card ul{margin:0;padding:0 18px 0 0}
+    .legal-card li+li{margin-top:8px}
+    .notice{margin-top:18px;padding:18px 20px;border-radius:18px;background:#fff8e8;border:1px solid #f3e3b2;color:#6a5310;font-size:14px}
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .contact a.link{color:var(--brand);font-weight:800;word-break:break-word}
+    .footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+    .muted{color:var(--muted)}
+    .pill-ok{color:#065f46;background:#ecfdf5;border:1px solid #bbf7d0}
+    @media (max-width: 960px){
+      .hero-grid,.about,.contact,.legal-grid,.grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .nav-inner{align-items:flex-start;flex-direction:column}
+      .nav-links{width:100%}
+      .nav-links a{padding:8px 10px}
+      .hero{padding-top:34px}
+      .hero p{font-size:16px}
+      .btn{width:100%}
+      .download-actions{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Exposé AI">
+        <img src="icon.png" alt="شعار Exposé AI" width="42" height="42" />
+        <span>
+          Exposé AI
+          <small>مساعدك الأكاديمي الذكي</small>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#download">التحميل</a>
+        <a href="#features">المزايا</a>
+        <a href="#legal">السياسات</a>
+        <a href="#contact">المطور</a>
+      </div>
+    </div>
+  </nav>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" id="hero-badge">مجاني دعمًا لطلبة الجامعات • الإصدار 1.1.23</span>
+          <h1>أنجز بحثك وعرضك الأكاديمي بثقة مع <span style="color:var(--brand)">Exposé AI</span></h1>
+          <p>
+            تطبيق عربي ذكي يساعد طلبة الجامعة على تنظيم البحث، الكتابة بأسلوب أكاديمي، توثيق المصادر، إضافة التهميش، والتصدير إلى PDF وWord — بواجهة بسيطة وتخزين محلي موثوق.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-win" href="https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.23/Expose-AI_1.1.23_x64-setup.exe">
+              <span aria-hidden="true">⬇</span>
+              تحميل نسخة Windows
+            </a>
+            <a class="btn btn-secondary" id="hero-android" href="https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.23/Expose-AI-1.1.23-universal.apk">
+              <span aria-hidden="true">📱</span>
+              تحميل تطبيق Android
+            </a>
+          </div>
+          <div class="hero-note">
+            <span><span class="dot"></span>مجاني للتحميل</span>
+            <span><span class="dot"></span>واجهة عربية RTL</span>
+            <span><span class="dot"></span>حفظ محلي + حساب اختياري</span>
+          </div>
+          <p style="margin-top:16px;font-size:15px;font-weight:800;color:var(--brand);">مجاني دعمًا لطلبة الجامعات من طرف حمادوش شيخ.</p>
+        </div>
+
+        <div class="hero-card">
+          <div class="app-preview">
+            <span class="badge">Exposé AI</span>
+            <h2>كل ما يحتاجه الطالب في مكان واحد</h2>
+            <p>من فكرة البحث إلى ملف PDF جاهز للتسليم، مع احترام البنية الأكاديمية واللغة العربية.</p>
+            <div class="mock-list">
+              <div class="mock-item">📄 إنشاء بحث/عرض بخطة جاهزة</div>
+              <div class="mock-item">✍️ وضع تحرير شبيه بـ Word + تهميش المصادر</div>
+              <div class="mock-item">📚 مكتبة مصادر موثوقة وPDF</div>
+              <div class="mock-item">📊 جداول احترافية (دمج/تقسيم خلايا) بسهولة</div>
+              <div class="mock-item">🔄 تحديثات داخل التطبيق وتنبيه بما الجديد</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>حمّل التطبيق المناسب لك</h2>
+          <p>اختر نسخة Windows للحاسوب أو نسخة Android للهاتف. كلا النسختين من نفس مشروع Exposé AI.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card download-card">
+            <span class="platform">🖥️ Windows</span>
+            <h3>Exposé AI للحاسوب</h3>
+            <p>نسخة سطح المكتب بواجهة كاملة، مناسبة للكتابة الطويلة، التصدير، والعمل على ملفات البحث بسهولة.</p>
+            <div class="meta">
+              <span id="win-version">الإصدار: 1.1.25</span>
+              <span>صيغة: EXE (NSIS)</span>
+              <span class="pill-ok">يدعم التحديث داخل التطبيق</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary" id="win-download" href="https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.23/Expose-AI_1.1.23_x64-setup.exe">تحميل EXE</a>
+              <a class="btn btn-secondary" href="https://github.com/hmachikh16-boop/Expose-AI/releases/latest">صفحة آخر إصدار</a>
+            </div>
+          </article>
+
+          <article class="card download-card">
+            <span class="platform">📱 Android</span>
+            <h3>Exposé AI للهاتف</h3>
+            <p>نسخة Android للعمل من الهاتف: تحرير، مراجعة، مكتبة، ومتابعة مشروعك أينما كنت.</p>
+            <div class="meta">
+              <span id="android-version">الإصدار: 1.1.25</span>
+              <span>صيغة: APK</span>
+              <span>تثبيت يدوي</span>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary" id="android-download" href="https://github.com/hmachikh16-boop/Expose-AI/releases/download/v1.1.23/Expose-AI-1.1.23-universal.apk">تحميل APK</a>
+              <a class="btn btn-secondary" id="android-qr" href="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=https%3A%2F%2Fgithub.com%2Fhmachikh16-boop%2FExpose-AI%2Freleases%2Fdownload%2Fv1.1.23%2FExpose-AI-1.1.23-universal.apk" target="_blank" rel="noopener">فتح رمز QR</a>
+            </div>
+            <p class="muted" style="margin-top:14px;font-size:13px;">ملاحظة: بعد تحميل APK قد يطلب منك Android السماح بالتثبيت من المصدر المختار.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>مزايا مصممة لطالب الجامعة</h2>
+          <p>الهدف ليس فقط كتابة نص، بل مساعدتك على إنتاج عمل أكاديمي منظم وواضح.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card feature">
+            <div class="icon">📝</div>
+            <h3>تحرير شبيه بـ Word</h3>
+            <p>وضع تحرير مريح مع أدوات تنسيق، عناوين، قوائم، جداول، وصور داخل المشروع.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">📌</div>
+            <h3>تهميش وتوثيق المصدر</h3>
+            <p>حدد النص المقتبس وأضف تهميشًا يحتوي اسم الكتاب، المؤلف، ورقم الصفحة بسهولة.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">📚</div>
+            <h3>مكتبة مصادر موثوقة</h3>
+            <p>وصول إلى كتب ومراجع مفتوحة مع معلومات المصدر وروابط PDF للتحقق والقراءة.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">📄</div>
+            <h3>تصدير PDF وWord</h3>
+            <p>تصدير البحث بصفحة عنوان وخطة ومراجع، مع الحفاظ على اتجاه العربية بشكل سليم.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">🤖</div>
+            <h3>مساعد ذكي للبحث</h3>
+            <p>يساعدك على صياغة الأفكار، تنظيم الخطة، وتطوير المحتوى — مع ضرورة المراجعة الأكاديمية.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">🔒</div>
+            <h3>خصوصية وتخزين محلي</h3>
+            <p>مشاريعك تبقى محفوظة محليًا على جهازك، مع إمكانية استخدام الحساب حسب الحاجة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>عن التطبيق</h2>
+          <p>Exposé AI مشروع موجّه للطلبة الذين يحتاجون إلى أداة عملية بالعربية لإنجاز العروض والبحوث.</p>
+        </div>
+        <div class="about">
+          <div class="card">
+            <h3 style="margin-top:0">ماذا يقدّم Exposé AI؟</h3>
+            <p>يساعدك التطبيق على بناء مشروع أكاديمي من البداية: اختيار نوع العمل، إنشاء الفصول، الكتابة والتحرير، جمع المراجع، ثم التصدير.</p>
+            <p>تم تصميم الواجهة لتكون بسيطة ومناسبة للهاتف والحاسوب، مع دعم اللغة العربية والاتجاه من اليمين إلى اليسار.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">مناسب لـ</h3>
+            <ul class="list">
+              <li>طلبة الليسانس والماستر والدكتوراه.</li>
+              <li>عروض Exposé وبحوث التخرج والمذكرات.</li>
+              <li>من يريد تنظيم الاقتباس والمصادر داخل نفس المشروع.</li>
+              <li>من يحتاج إلى تصدير ملف منظم وجاهز للمراجعة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="legal">
+      <div class="container">
+        <div class="section-head">
+          <h2>السياسات والنصوص القانونية</h2>
+          <p>نصوص واضحة ومبسطة لضمان استعمال مسؤول وشفاف للتطبيق.</p>
+        </div>
+
+        <div class="legal-grid">
+          <article class="card legal-card">
+            <h3>سياسة الخصوصية</h3>
+            <ul>
+              <li>تُحفظ المشاريع محليًا على جهاز المستخدم بشكل افتراضي.</li>
+              <li>قد تُستخدم خدمات خارجية عند تفعيل مزايا مثل المزامنة أو بعض خدمات الذكاء الاصطناعي.</li>
+              <li>لا يتم بيع بيانات المستخدم الشخصية.</li>
+              <li>المستخدم مسؤول عن حماية جهازه وحسابه ونسخ ملفاته احتياطيًا.</li>
+            </ul>
+          </article>
+
+          <article class="card legal-card">
+            <h3>شروط الاستخدام</h3>
+            <ul>
+              <li>التطبيق مخصّص للمساعدة الأكاديمية والتنظيم والكتابة.</li>
+              <li>يجب استعمال التطبيق بشكل قانوني وأخلاقي ووفق تعليمات المؤسسة الجامعية.</li>
+              <li>المستخدم يتحمل مسؤولية مراجعة المحتوى قبل تسليمه أو نشره.</li>
+              <li>قد تتغير الميزات أو تتوقف بعض الخدمات مؤقتًا بسبب التحديثات أو الأعطال التقنية.</li>
+            </ul>
+          </article>
+
+          <article class="card legal-card">
+            <h3>تنبيه أكاديمي</h3>
+            <ul>
+              <li>المحتوى المُنشأ بمساعدة الذكاء الاصطناعي يحتاج إلى مراجعة وتدقيق.</li>
+              <li>يجب التحقق من المصادر والمراجع وعدم اعتماد النتائج دون فهم.</li>
+              <li>على المستخدم إضافة مساهمته وتحليله الشخصي واحترام قواعد الأمانة العلمية.</li>
+              <li>التطبيق أداة مساعدة، وليس بديلاً عن جهد الطالب أو إشراف الأستاذ.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="notice">
+          <strong>إخلاء مسؤولية:</strong> Exposé AI أداة مساعدة تعليمية. دقة المحتوى، صحة الاقتباس، قبول العمل من طرف الجامعة، والالتزام بقواعد النزاهة العلمية تبقى مسؤولية المستخدم.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>المطور والتواصل</h2>
+          <p>للدعم أو الاستفسار أو الإبلاغ عن مشكلة في التطبيق.</p>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <h3 style="margin-top:0">معلومات المطور</h3>
+            <p><strong>الاسم:</strong> حمادوش شيخ</p>
+            <p><strong>الهاتف:</strong> <a class="link" href="tel:0665003037">0665003037</a></p>
+            <p><strong>فيسبوك:</strong> <a class="link" href="https://www.facebook.com/hma.chikh14/?locale=ar_AR" target="_blank" rel="noopener">facebook.com/hma.chikh14</a></p>
+            <p class="muted" style="margin-top:14px">عند الإبلاغ عن مشكلة، يُفضّل ذكر نوع الجهاز (Windows/Android) ورقم إصدار التطبيق ووصفًا مختصرًا للمشكلة.</p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">روابط رسمية</h3>
+            <p><strong>إصدارات التطبيق (GitHub):</strong><br>
+              <a class="link" href="https://github.com/hmachikh16-boop/Expose-AI/releases/latest" target="_blank" rel="noopener">github.com/hmachikh16-boop/Expose-AI/releases/latest</a>
+            </p>
+            <p><strong>المستودع الثاني (نسخة النشر):</strong><br>
+              <a class="link" href="https://github.com/hmachikh16-boop/Expos-AI/releases/latest" target="_blank" rel="noopener">github.com/hmachikh16-boop/Expos-AI/releases/latest</a>
+            </p>
+            <p class="muted" style="margin-top:14px">تُستخدم الروابط أعلاه لنشر نفس إصدارات التطبيق الرسمية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink)">Exposé AI</strong>
+        <div class="muted">© 2026 حمادوش شيخ — جميع الحقوق محفوظة.</div>
+      </div>
+      <div class="muted" id="footer-version">الإصدار المعروض على الموقع: 1.1.25</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var SOURCES = [
+        { type: 'api', url: 'https://api.github.com/repos/hmachikh16-boop/Expose-AI/releases/latest' },
+        { type: 'json', url: 'https://github.com/hmachikh16-boop/Expose-AI/releases/latest/download/latest.json' },
+        { type: 'api', url: 'https://api.github.com/repos/hmachikh16-boop/Expos-AI/releases/latest' }
+      ];
+      function setText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
+      function setHref(id, value) { var el = document.getElementById(id); if (el && value) el.href = value; }
+      function normalizeVersion(v) { return String(v || '').replace(/^v/i, '').trim(); }
+      function pickFromAssets(assets, ext) {
+        if (!Array.isArray(assets)) return '';
+        for (var i = 0; i < assets.length; i++) {
+          var a = assets[i];
+          var name = (a && a.name || '').toLowerCase();
+          var url = a && a.browser_download_url;
+          if (typeof url === 'string' && name.endsWith(ext)) return url;
+        }
+        return '';
+      }
+      function pickWinUrl(data, version) {
+        try {
+          var url = data && data.platforms && data.platforms['windows-x86_64'] && data.platforms['windows-x86_64'].url;
+          if (typeof url === 'string' && url) return url;
+        } catch (e) {}
+        var fromAssets = pickFromAssets(data.assets, '.exe');
+        if (fromAssets) return fromAssets;
+        return 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v' + version + '/Expose-AI_' + version + '_x64-setup.exe';
+      }
+      function pickApkUrl(data, version) {
+        if (data && typeof data.apkUrl === 'string' && data.apkUrl) return data.apkUrl;
+        var fromAssets = pickFromAssets(data.assets, '.apk');
+        if (fromAssets) return fromAssets;
+        return 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v' + version + '/Expose-AI-' + version + '-universal.apk';
+      }
+      async function loadLatest() {
+        for (var i = 0; i < SOURCES.length; i++) {
+          try {
+            var src = SOURCES[i];
+            var res = await fetch(src.url, { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+            if (!res.ok) continue;
+            var data = await res.json();
+            var version = normalizeVersion(data.version || data.tag_name);
+            if (!version) continue;
+            var winUrl = pickWinUrl(data, version);
+            var apkUrl = pickApkUrl(data, version);
+            setText('hero-badge', 'مجاني دعمًا لطلبة الجامعات • الإصدار ' + version);
+            setText('win-version', 'الإصدار: ' + version);
+            setText('android-version', 'الإصدار: ' + version);
+            setText('footer-version', 'الإصدار المعروض على الموقع: ' + version);
+            setHref('hero-win', winUrl);
+            setHref('win-download', winUrl);
+            setHref('hero-android', apkUrl);
+            setHref('android-download', apkUrl);
+            setHref('android-qr', 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(apkUrl));
+            return;
+          } catch (e) {
+            // try next source
+          }
+        }
+      }
+      loadLatest();
+    })();
+  </script>
+</body>
+</html>

@@ -1,15 +1,15 @@
 {
-  "version": "1.0.11",
-  "notes": "Kitabi 1.0.11 — إصلاح عملي نهائي للتحديث\n\n- زر \"تثبيت التحديث الآن\" يحاول التحديث المدمج (Tauri updater) ثم يعود تلقائيًا لفتح المثبّت المباشر عند أي فشل (نقرة واحدة، يعمل دائمًا).\n- تحسينات سابقة: واجهة الغلاف والتصدير، حفظ/اتجاه، صور 4K، إلخ.\n\nللدعم: 0665003037",
-  "pub_date": "2026-12-05T23:26:26.069Z",
+  "version": "1.0.12",
+  "notes": "Kitabi 1.0.12 — واجهة أكثر احترافية وتحديث تلقائي حقيقي\n\n- إصلاح جذر مشكلة التحديث: إضافة صلاحيات Tauri الناقصة (updater + process)، لذلك زر \"تثبيت التحديث الآن\" يحمّل التحديث ويثبّته داخل التطبيق ثم يعيد تشغيله تلقائيًا.\n- شريط تقدّم التحميل مع النسبة المئوية داخل نافذة التحديث.\n- واجهة محدّثة بالكامل: شريط جانبي، محرر كتابة، مصمم غلاف، صفحة تصدير، واستجابة أفضل للهاتف.\n- معاينة الغلاف بنسبة A5 مطابقة تمامًا لملف PDF المُصدّر.\n- إشعارات لطيفة داخل التطبيق وعدّاد كلمات للفصل.\n\nللدعم: 0665003037",
+  "pub_date": "2026-12-05T23:46:26.111Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNC9ja3FQZTFka3F0RHFnbEFOcndHUWREdGFGcDltd1JqeUp1bGcwVmY0enRodTRtODNVSm9XWDRWc2FFT1pzRGFaL01abnNpclN5cTJiSnVVdHJGK2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTEyOTI5CWZpbGU6S2l0YWJpXzEuMC4xMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjExCi85M1ZOd0dBdFdZOXk3Y01uS1YyK3FUUzU2b3QvOHBoT1BEbXZkTzhPdTNrWkdvNGhMbHJrYXBhTGh0bGx4MVVPTDI5eEpmVFpaOGk1TWsreTkwZUFRPT0K",
-      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.11/Kitabi_1.0.11_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNDIvNzZOMTFFSkgxZ1B6VnBBL1ZSSHc1cWZJcEx4SitDTW1KbkdKbDY0T1FVRjlUNEkrSkxmekk0M0JSejEvdHFjSldjRUIvTVc1RnNESHRHeWVZRUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTEzOTg2CWZpbGU6S2l0YWJpXzEuMC4xMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjEyCkdVK2J1bWVwc2dVNmdwQ1JrS05oM3BDbzJiejM4OXpmWTRkOWh5alZucGZzd0dRSldPcVZ6KzQ2OFhXRnYxdG5rVmlsVzJvbWlWcW5MTGU1ZVY2akR3PT0K",
+      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.12/Kitabi_1.0.12_x64-setup.exe"
     }
   },
-  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.11",
-  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.11/Kitabi_1.0.11_x64-setup.exe",
-  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.11/Kitabi-1.0.11-universal.apk",
-  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.11"
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.12",
+  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.12/Kitabi_1.0.12_x64-setup.exe",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.12/Kitabi-1.0.12-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.12"
 }

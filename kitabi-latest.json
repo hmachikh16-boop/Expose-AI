@@ -1,0 +1,7 @@
+{
+  "version": "1.0.1",
+  "notes": "Kitabi 1.0.1 — إصلاح التصدير + تحديث إجباري\n\n- إصلاح تصدير PDF (دعم العربية بشكل صحيح وجودة أعلى).\n- إضافة نظام تحديث إجباري: عند توفر إصدار جديد يتوقف التطبيق ويطلب التحديث.\n\nللدعم: 0665003037",
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.1/Kitabi_1.0.1_x64-setup.exe",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.1/Kitabi-1.0.1-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.1"
+}

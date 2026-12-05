@@ -1,14 +1,14 @@
 {
-  "version": "1.0.3",
-  "notes": "Kitabi 1.0.3 — إصلاح الغلاف + تحديث تلقائي داخل التطبيق\n\n- إصلاح ظهور الغلاف في PDF (العنوان/الإطار/الصورة/الزخرفة) حتى عند التصدير من تبويب آخر.\n- تحديث سطح المكتب داخل التطبيق تلقائيًا (تثبيت وإعادة تشغيل) مثل Exposé AI، مع بقاء التحديث إجباريًا.\n- تحسينات سابقة: حفظ المشروع، تبديل اتجاه الكتابة، التحكم بحجم/موضع صورة الغلاف، زخرفة العنوان.\n\nللدعم: 0665003037",
-  "pub_date": "2026-12-05T21:26:45.911Z",
+  "version": "1.0.4",
+  "notes": "Kitabi 1.0.4 — إصلاح التحديث على الهاتف + صور الغلاف الكبيرة\n\n- إصلاح رابط التحديث على الهاتف: كان يحمّل ملف EXE بالخطأ؛ الآن يحمّل APK على الهاتف وEXE على الحاسوب.\n- إصلاح الشاشة البيضاء عند اختيار صورة غلاف كبيرة (4K): يتم تصغير/ضغط الصورة تلقائيًا (حد 1800px) مع إمكانية تعديل الحجم والموضع داخل الغلاف.\n- تحديث سطح المكتب داخل التطبيق تلقائيًا (إجباري) + إصلاح ظهور الغلاف في PDF.\n\nللدعم: 0665003037",
+  "pub_date": "2026-12-05T21:53:20.014Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNHp0bzRMbnFWU1F3MC9MZW8vci9NNEJmT29WNXVyWEFuWk1KSWlaamxLeUhJMjFPQUg3TEpNaUxRUE43Y1hFWVFVcnJWVm82MHRTQXBwNHoxTENuUUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTA1NDYzCWZpbGU6S2l0YWJpXzEuMC4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMwp6cDRLaFVIWHlPUzZmdlQ1V2FBVnVMTHZqL084ZGNSMFdqdEE4bG92RnBWdHV2ZDI0RW8vS3dZRHNvY2hCSmxSdFhnK1ZPcWJnMEZ6eXMrKzROdFVBdz09Cg==",
-      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.3/Kitabi_1.0.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNHdSMHI2ckxWU3h2MVF5MUc1cVIyLzQ4bXFLQk1ZNnZJeXZuQWYxNFZQZmdWMzU0TlZsbHU2bzhnYzhwTU02aHB4Tm81T0thVURaMDd0OTBMY04vb2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTA3MzI4CWZpbGU6S2l0YWJpXzEuMC40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuNApOblpPMTA3cFRGK1ZoeXUzMmxCY3ZaMHBrQWpZUGtUcnZpMzdzK2xqc2graXI3MXVUcndoTVZ5RzRpU0E4Q0o5YXZHQjJHelNoNUxuMlpRNXJERTJEUT09Cg==",
+      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.4/Kitabi_1.0.4_x64-setup.exe"
     }
   },
-  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.3",
-  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.3/Kitabi-1.0.3-universal.apk",
-  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.3"
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.4",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.4/Kitabi-1.0.4-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.4"
 }

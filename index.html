@@ -376,28 +376,44 @@
 
   <script>
     (function () {
-      var LATEST_URLS = [
-        'https://github.com/hmachikh16-boop/Expose-AI/releases/latest/download/latest.json',
-        'https://github.com/hmachikh16-boop/Expos-AI/releases/latest/download/latest.json'
+      var SOURCES = [
+        { type: 'api', url: 'https://api.github.com/repos/hmachikh16-boop/Expose-AI/releases/latest' },
+        { type: 'json', url: 'https://github.com/hmachikh16-boop/Expose-AI/releases/latest/download/latest.json' },
+        { type: 'api', url: 'https://api.github.com/repos/hmachikh16-boop/Expos-AI/releases/latest' }
       ];
       function setText(id, value) { var el = document.getElementById(id); if (el) el.textContent = value; }
       function setHref(id, value) { var el = document.getElementById(id); if (el && value) el.href = value; }
       function normalizeVersion(v) { return String(v || '').replace(/^v/i, '').trim(); }
+      function pickFromAssets(assets, ext) {
+        if (!Array.isArray(assets)) return '';
+        for (var i = 0; i < assets.length; i++) {
+          var a = assets[i];
+          var name = (a && a.name || '').toLowerCase();
+          var url = a && a.browser_download_url;
+          if (typeof url === 'string' && name.endsWith(ext)) return url;
+        }
+        return '';
+      }
       function pickWinUrl(data, version) {
         try {
           var url = data && data.platforms && data.platforms['windows-x86_64'] && data.platforms['windows-x86_64'].url;
           if (typeof url === 'string' && url) return url;
         } catch (e) {}
+        var fromAssets = pickFromAssets(data.assets, '.exe');
+        if (fromAssets) return fromAssets;
         return 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v' + version + '/Expose-AI_' + version + '_x64-setup.exe';
       }
       function pickApkUrl(data, version) {
         if (data && typeof data.apkUrl === 'string' && data.apkUrl) return data.apkUrl;
+        var fromAssets = pickFromAssets(data.assets, '.apk');
+        if (fromAssets) return fromAssets;
         return 'https://github.com/hmachikh16-boop/Expose-AI/releases/download/v' + version + '/Expose-AI-' + version + '-universal.apk';
       }
       async function loadLatest() {
-        for (var i = 0; i < LATEST_URLS.length; i++) {
+        for (var i = 0; i < SOURCES.length; i++) {
           try {
-            var res = await fetch(LATEST_URLS[i] + '?t=' + Date.now(), { cache: 'no-store' });
+            var src = SOURCES[i];
+            var res = await fetch(src.url, { cache: 'no-store', headers: { 'Accept': 'application/json' } });
             if (!res.ok) continue;
             var data = await res.json();
             var version = normalizeVersion(data.version || data.tag_name);

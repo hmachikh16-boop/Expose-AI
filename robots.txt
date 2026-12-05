@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://hmachikh16-boop.github.io/Expose-AI/sitemap.xml

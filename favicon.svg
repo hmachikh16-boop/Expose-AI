@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Exposé AI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M256 112 432 192 256 272 80 192 256 112Z" fill="#fff" opacity=".95"/>
+  <path d="M144 224v88c0 38 50 68 112 68s112-30 112-68v-88l-112 58-112-58Z" fill="#fff" opacity=".78"/>
+  <path d="M432 200v104" stroke="#C7B3FE" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="432" cy="320" r="14" fill="#C7B3FE"/>
+  <path d="M96 116l14 30 30 14-30 14-14 30-14-30-30-14 30-14 14-30Z" fill="#EDE8FF"/>
+</svg>

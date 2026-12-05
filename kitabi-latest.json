@@ -1,7 +1,14 @@
 {
-  "version": "1.0.2",
-  "notes": "Kitabi 1.0.2 — تحسين الغلاف والتحرير\n\n- إصلاح/تحسين إضافة صورة الغلاف + التحكم في حجمها ومكانها (تظهر في التصدير).\n- إضافة زخرفة/نمط عنوان الغلاف (كلاسيكي/أدبي/مزخرف).\n- إضافة زر حفظ المشروع وزر تبديل اتجاه الكتابة (RTL/LTR) في شريط التحرير.\n- توحيد أيقونة تطبيق الهاتف مع أيقونة الكمبيوتر.\n\nللدعم: 0665003037",
-  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.2/Kitabi_1.0.2_x64-setup.exe",
-  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.2/Kitabi-1.0.2-universal.apk",
-  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.2"
+  "version": "1.0.3",
+  "notes": "Kitabi 1.0.3 — إصلاح الغلاف + تحديث تلقائي داخل التطبيق\n\n- إصلاح ظهور الغلاف في PDF (العنوان/الإطار/الصورة/الزخرفة) حتى عند التصدير من تبويب آخر.\n- تحديث سطح المكتب داخل التطبيق تلقائيًا (تثبيت وإعادة تشغيل) مثل Exposé AI، مع بقاء التحديث إجباريًا.\n- تحسينات سابقة: حفظ المشروع، تبديل اتجاه الكتابة، التحكم بحجم/موضع صورة الغلاف، زخرفة العنوان.\n\nللدعم: 0665003037",
+  "pub_date": "2026-12-05T21:26:45.911Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNHp0bzRMbnFWU1F3MC9MZW8vci9NNEJmT29WNXVyWEFuWk1KSWlaamxLeUhJMjFPQUg3TEpNaUxRUE43Y1hFWVFVcnJWVm82MHRTQXBwNHoxTENuUUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTA1NDYzCWZpbGU6S2l0YWJpXzEuMC4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMwp6cDRLaFVIWHlPUzZmdlQ1V2FBVnVMTHZqL084ZGNSMFdqdEE4bG92RnBWdHV2ZDI0RW8vS3dZRHNvY2hCSmxSdFhnK1ZPcWJnMEZ6eXMrKzROdFVBdz09Cg==",
+      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.3/Kitabi_1.0.3_x64-setup.exe"
+    }
+  },
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.3/Kitabi_1.0.3_x64-setup.exe",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.3/Kitabi-1.0.3-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.3"
 }

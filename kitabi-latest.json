@@ -1,15 +1,15 @@
 {
-  "version": "1.0.9",
-  "notes": "Kitabi 1.0.9 — إصلاح نهائي لزر التحديث\n\n- إصلاح نهائي: إذا فشل محدث Tauri المدمج، يقوم التطبيق تلقائيًا بتنزيل المثبّت وفتحه (تحديث يعمل بضغطة زر).\n- عرض سبب الخطأ لتشخيص أي مشكلة مستقبلية.\n\nللدعم: 0665003037",
-  "pub_date": "2026-12-05T23:05:14.695Z",
+  "version": "1.0.10",
+  "notes": "Kitabi 1.0.10 — واجهة غلاف أكثر احترافية\n\n- تحسين واجهة تصميم الغلاف: أقسام واضحة (نصوص/ألوان/صورة) ومعاينة أنظف.\n- تحسين التحكم بصورة الغلاف (حجم/موضع) وتجربة أكثر وضوحًا.\n\nللدعم: 0665003037",
+  "pub_date": "2026-12-05T23:15:36.146Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNDBTU0Z2QWhrYWg2MkZNa2RKTnpiK1VVVmU0NHJiNUpLL3d4RXRFN0s0UlVMYWFRaDBZUENROFp6UHE4ZmZQa21mUXBCczRtdG1ja1ZiV0NzWDlIRUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTExNjQzCWZpbGU6S2l0YWJpXzEuMC45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuOQpZK25KdDJnUkdESlo5RS9aQnB5MC9VaGQ0eHR2UHllQjZRTEhucVFSV2ZSZitJOGJZaXpFYkN0OGxnaEM1cmJORXRjdHprSEdTUndoZVpBZ2NDSS9Edz09Cg==",
-      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.9/Kitabi_1.0.9_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNDBaRXRSZFZGekhEMDVFdjFmcTJlSk1PalV6Z3NKZWpxcHg4a0FLQ0Fma3JwSG85NmZZa2ViNlBIQVRneTVFbnVHbUdLeTU5VDNLRjVkZEVPN2ZjS2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTEyMjY0CWZpbGU6S2l0YWJpXzEuMC4xMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjEwClNFU0RwRnFZOEw3N1VkR25IMTJlMy83T1NabnB1QkdhTlJycjdmM1pQZWYyMVcwM3d4WFpoV1RxeG5MZFpvN2JkNVN4SDQ5VUhBa082cUtrOXRoc0F3PT0K",
+      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.10/Kitabi_1.0.10_x64-setup.exe"
     }
   },
-  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.9",
-  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.9/Kitabi_1.0.9_x64-setup.exe",
-  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.9/Kitabi-1.0.9-universal.apk",
-  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.9"
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.10",
+  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.10/Kitabi_1.0.10_x64-setup.exe",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.10/Kitabi-1.0.10-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.10"
 }

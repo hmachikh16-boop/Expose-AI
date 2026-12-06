@@ -1,15 +1,15 @@
 {
-  "version": "1.0.15",
-  "notes": "Kitabi 1.0.15 — 300 قالب غلاف وتحديث Android داخل التطبيق\n\n- أضفنا 300 قالب غلاف مستوحى من أجواء أشهر الكتب العالمية والعربية، مع معرض اختيار وبحث وتصنيفات.\n- لكل قالب ألوان وخط وإطار ونمط خلفية وزخرفة خاصة، وتُطبَّق كلها في المعاينة وفي PDF.\n- إطارات جديدة (بيضاوي، أقواس، إطار داخلي) وأنماط خلفية إضافية وزخارف موضعية وفوق العنوان وخلفه.\n- الخط المختار للغلاف يُطبَّق على كل نصوص الغلاف.\n- Android: زر التحديث الآن يحمّل APK داخل التطبيق ويفتح مثبّت النظام تلقائيًا، مع طلب السماح بالتثبيت عند الحاجة.\n- يبقى تأكيد التثبيت من نظام Android مطلوبًا، لأنه لا يسمح بتثبيت صامت للتطبيقات خارج المتجر.\n- تحسينات على الواجهة والتصدير.\n\nللدعم: 0665003037",
-  "pub_date": "2026-12-06T14:52:14.163Z",
+  "version": "1.0.16",
+  "notes": "Kitabi 1.0.16 — 100 قالب احترافي جديد (المجموع 400)\n\n- أضفنا فئة \"قوالب احترافية\" بـ100 قالب مستوحى من تصاميم أغلفة راقية: ماندالا ذهبية، شرائط ذهبية، أقواس، آرت ديكو، دخان، هندسي، لوتس وأرابيسك.\n- زخارف SVG عالية الجودة وأنماط خلفية وإطارات جديدة، مع ألوان ذهبية وطبقات عمق.\n- معرض القوالب يعرض الآن 400 قالب مع البحث والتصنيفات وعرض المزيد.\n- يبقى تحديث Android داخل التطبيق مع تأكيد التثبيت من النظام.\n- تحسينات على الواجهة والتصدير.\n\nللدعم: 0665003037",
+  "pub_date": "2026-12-06T16:52:25.344Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNDRKTVQvZ1ZWQ1RKUUVWcFFlc3BtNStnRVcvN1lxMWZoeW4xOFIvek43TTQwUHl4Z0o5dnhUWlVRQnBrZFpoTGJOU0JjbGRrNkhKSkwxL3JFdG1JN0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY4NjY0CWZpbGU6S2l0YWJpXzEuMC4xNV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjE1Cjk2MWNkZDhJaFRNL1JqRHh6bEg3ZCtuNDZSeHRVT2FPZ3VSUCsyaHJheW45R2Y1SjVyb3lLbEJFcUo1Y0pndU8vTkJwOCtIUHpPMDZ1NmJZODdpUEJRPT0K",
-      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.15/Kitabi_1.0.15_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRL0ZMRVZYckYyNDd6RW9UN2RxckFkYXJ1UVlvOFpWdjBQd0RBUW95TUdEZUNad0p5VHlzalVrR3NRZjdLRlltMUpJWmN4RzRudXVud20vSU81YzBYT2pSN1V0Q0dyYWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTc0NTAyCWZpbGU6S2l0YWJpXzEuMC4xNl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4wLjE2CnkzUEFYeVY3ZHlnYkwvbUZrVnpUWWp4NFhHVnRhQmpTWXZqa1lPaE9jeWlNYkVMMXBVdDlMbldKUEk1bnVLQkxNaVZGT3N3YnZtS3F6L0V2SURpUEFBPT0K",
+      "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe"
     }
   },
-  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.15",
-  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.15/Kitabi_1.0.15_x64-setup.exe",
-  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.15/Kitabi-1.0.15-universal.apk",
-  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.15"
+  "url": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.16",
+  "exeUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.16/Kitabi_1.0.16_x64-setup.exe",
+  "apkUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/download/kitabi-v1.0.16/Kitabi-1.0.16-universal.apk",
+  "releaseUrl": "https://github.com/hmachikh16-boop/Expose-AI/releases/tag/kitabi-v1.0.16"
 }
